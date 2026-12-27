@@ -50,12 +50,9 @@ I fixed the model specifications, tuning parameters and eight primary comparison
 
 I fitted a separate ridge regression for each local hour $h$. Let $x_{d,h}$ denote the transformed features available at the forecast cutoff, $z_{d,h}$ the standardized load, and $\mathcal T_h$ the training dates with a valid target for that hour. I estimated an intercept and coefficients by minimizing
 
-$$
-(\hat b_h,\hat\beta_h)=\arg\min_{b,\beta}
-\left\{\sum_{d\in\mathcal T_h}(z_{d,h}-b-x_{d,h}^{\top}\beta)^2
-+\alpha\lVert\beta\rVert_2^2\right\}.
-\tag{1}
-$$
+```math
+(\hat b_h,\hat\beta_h)=\arg\min_{b,\beta} \left[\sum_{d\in\mathcal T_h}(z_{d,h}-b-x_{d,h}^{\top}\beta)^2 +\alpha\Vert\beta\Vert_2^2\right]\qquad (1)
+```
 
 The penalty limits the size of the fitted coefficients. The features combine recent load, weather and calendar information. I estimated all scaling parameters on training data and converted predictions back to megawatts (MW). The Texas specification used 34 features and $\alpha=5.337$. New England used 38 features and $\alpha=0.01$.
 
@@ -63,34 +60,27 @@ I also evaluated dynamic regression with autoregressive errors (SARIMAX), gradie
 
 ### 3.2 Learning from past errors
 
-Let $y_{d,h}$ be observed load and $\hat y^{(0)}_{d,h}$ the original forecast. I define the residual as actual minus forecast, so a positive residual means the model predicted too little demand. I add the estimated correction $c_{D,h}$ to the original forecast.
+Let $y_{d,h}$ be observed load and $\hat y_{d,h}^{(0)}$ the original forecast. I define the residual as actual minus forecast, so a positive residual means the model predicted too little demand. I add the estimated correction $c_{D,h}$ to the original forecast.
 
-$$
-e_{d,h}=y_{d,h}-\hat y^{(0)}_{d,h},
-\qquad
-\hat y^{(c)}_{D,h}=\hat y^{(0)}_{D,h}+c_{D,h}.
-\tag{2}
-$$
+```math
+e_{d,h}=y_{d,h}-\hat y_{d,h}^{(0)}, \qquad \hat y_{D,h}^{(c)}=\hat y_{D,h}^{(0)}+c_{D,h}\qquad (2)
+```
 
 For each model and grid, I used the most recent 28 complete days available by the cutoff, denoted by $\mathcal H_D$. The latest eligible date was $D-2$. I skipped incomplete days and looked further back. I reset the history on January 1, 2025. With no eligible day I used zero correction, then used all available days until the history reached 28. I always computed residuals from the original forecasts, so earlier corrections never fed back into the history.
 
 **Ordinary median.** For each hour I used the median residual at that same hour on previous days.
 
-$$
-c^{(M)}_{D,h}=\operatorname{median}_{d\in\mathcal H_D} e_{d,h}.
-\tag{3}
-$$
+```math
+c^{(M)}_{D,h}=\mathrm{median}_{d\in\mathcal H_D}\left(e_{d,h}\right)\qquad (3)
+```
 
 For example, if the median residual at 6 p.m. were +300 MW, I would raise tomorrow’s 6 p.m. forecast by 300 MW. Each of the other hours receives its own adjustment.
 
-**Temperature-weighted median (S2).** I used the mean of each day’s 24 hourly GFS temperature forecasts, denoted by $\bar T_d$. A historical day with a temperature forecast close to tomorrow’s receives more weight. The temperature scale was fixed at $\tau=4\,^{\circ}\mathrm{C}$.
+**Temperature-weighted median (S2).** I used the mean of each day’s 24 hourly GFS temperature forecasts, denoted by $\bar T_d$. A historical day with a temperature forecast close to tomorrow’s receives more weight. The temperature scale was fixed at $\tau=4^{\circ}\mathrm{C}$.
 
-$$
-w_{D,d}=\exp\!\left(-\frac{\lvert\bar T_D-\bar T_d\rvert}{\tau}\right),
-\qquad
-c^{(S2)}_{D,h}=\operatorname{wmed}_{d\in\mathcal H_D}(e_{d,h},w_{D,d}).
-\tag{4}
-$$
+```math
+w_{D,d}=\exp\left(-\frac{\vert\bar T_D-\bar T_d\vert}{\tau}\right), \qquad c^{(S2)}_{D,h}=\mathrm{wmed}_{d\in\mathcal H_D}(e_{d,h},w_{D,d})\qquad (4)
+```
 
 I sorted the residuals for each hour and selected the first value whose cumulative weight reached half the total. This rule requires a complete set of hourly temperature forecasts for each historical day. The [implementation](src/evaluation/hourly_diagnostics.py) computes both adjustments without refitting. In the exported files, the signed error column records forecast minus actual, the reverse of equation (2).
 
@@ -98,20 +88,15 @@ I sorted the residuals for each hour and selected the first value whose cumulati
 
 For method $m$, I computed the mean absolute error (MAE) over the valid hours $H_d$ of each day. I then averaged paired differences over the same set of valid days $\mathcal D$, giving each day equal weight.
 
-$$
-L_d^{(m)}=\frac{1}{\lvert H_d\rvert}\sum_{h\in H_d}\lvert y_{d,h}-\hat y^{(m)}_{d,h}\rvert,
-\qquad
-\Delta_{A,B}=\frac{1}{\lvert\mathcal D\rvert}\sum_{d\in\mathcal D}(L_d^{(A)}-L_d^{(B)}).
-\tag{5}
-$$
+```math
+L_d^{(m)}=\frac{1}{\vert H_d\vert}\sum_{h\in H_d}\vert y_{d,h}-\hat y^{(m)}_{d,h}\vert, \qquad \Delta_{A,B}=\frac{1}{\vert\mathcal D\vert}\sum_{d\in\mathcal D}(L_d^{(A)}-L_d^{(B)})\qquad (5)
+```
 
 A negative difference favors method A. For the peak-load test P6, I used the set $P$ of Texas W3 hours at or above the 80th percentile of observed load. The shortfall is zero whenever the forecast meets or exceeds actual load.
 
-$$
-U^{(m)}=\frac{1}{\lvert P\rvert}\sum_{(d,h)\in P}
-\max\!\left(y_{d,h}-\hat y^{(m)}_{d,h},0\right).
-\tag{6}
-$$
+```math
+U^{(m)}=\frac{1}{\vert P\vert}\sum_{(d,h)\in P} \max\left(y_{d,h}-\hat y^{(m)}_{d,h},0\right)\qquad (6)
+```
 
 I used observed load to identify peak hours only after forecasting. The threshold of 65,390.2 MW selected 1,594 hours across 159 days.
 
@@ -160,12 +145,9 @@ The balancing authorities’ own day-ahead forecasts provide an external benchma
 
 I separated the S2 adjustment on complete days into a daily level shift $\ell_d$ and an hourly deviation $s_{d,h}$ around that level.
 
-$$
-\ell_d=\frac{1}{24}\sum_{h=0}^{23} c^{(S2)}_{d,h},
-\qquad
-s_{d,h}=c^{(S2)}_{d,h}-\ell_d.
-\tag{7}
-$$
+```math
+\ell_d=\frac{1}{24}\sum_{h=0}^{23} c^{(S2)}_{d,h}, \qquad s_{d,h}=c^{(S2)}_{d,h}-\ell_d\qquad (7)
+```
 
 In Texas, applying the daily shift alone retained 90.82% of the full S2 improvement in MAE (95% CI 85.74% to 95.43%). Yet S2 increased the error in predicting changes between adjacent hours by 29.92 MW in Texas and 20.63 MW in New England relative to uncorrected Ridge. Each comparison used 332 complete days. Correcting the general level of demand left a separate problem of predicting how quickly demand changed.
 
@@ -183,11 +165,9 @@ In New England, I measured the downside of correction by averaging daily increas
 
 I used a single-period newsvendor model to ask whether the same forecast change would help a planner facing unequal penalties for shortages and surplus. For each one-hour interval, let $q$ be planned supply in MW, $y$ observed load and $r$ the ratio of the shortage penalty to the surplus penalty. I set the surplus penalty to 45 USD/MWh and simulated the following cost in dollars per interval.
 
-$$
-C_r(y,q)=45\,\Delta t\left[r\max(y-q,0)+\max(q-y,0)\right],
-\qquad \Delta t=1\ \mathrm{h}.
-\tag{8}
-$$
+```math
+C_r(y,q)=45\,\Delta t\left[r\max(y-q,0)+\max(q-y,0)\right], \qquad \Delta t=1\ \mathrm{h}\qquad (8)
+```
 
 Figure 3 reports ratios of 1, 1.5, 2 and 3. For the uncalibrated plans I used each forecast directly. For the calibrated plans I added the hourly quantile at probability $r/(1+r)$ from that forecast method’s own 2024 residuals. These estimates describe a hypothetical decision. I did not observe actual dispatch expenditures.
 
