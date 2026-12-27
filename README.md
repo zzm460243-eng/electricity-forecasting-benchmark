@@ -1,168 +1,266 @@
 # Rolling Error Correction in Day-Ahead Electricity Load Forecasting
 
-**Evidence from Two U.S. Grids on Forecast Accuracy, Reliability, and Decision Value**
+*Evidence from Texas and New England*
 
-**Zhaoming.Zhang** · Independent Empirical Research Project  
-Undergraduate Student in Intelligent Supply Chain with Contemporary Entrepreneurialism  
-Xi'an Jiaotong-Liverpool University (XJTLU)
+**Zhaoming.Zhang**<br>
+Undergraduate Student in Intelligent Supply Chain with Contemporary Entrepreneurialism<br>
+Xi'an Jiaotong-Liverpool University (XJTLU) · Independent empirical research project
 
-> **Can I use past forecasting errors to improve tomorrow's electricity demand forecast without retraining the model?**
+## Abstract
+
+Can recent forecast errors improve tomorrow’s hourly load forecast without retraining the model? I tested two rolling corrections on public data from two U.S. electricity grids, using 2025 as a held-out evaluation year. After 28 complete days of observations, I adjusted each hourly forecast by the median error for that hour. This reduced the average daily mean absolute error (MAE) of ridge regression by **18.47% in Texas**. In New England, the estimated reduction was small and statistically inconclusive. Giving greater weight to days with similar temperature forecasts increased the Texas reduction to 23.17%, yet errors still rose on 110 of 332 days. In a separate New England simulation, a modest improvement in hourly accuracy coincided with higher costs when underforecasting was more expensive. The direction and timing of errors mattered for the resulting decision.
+
+*Keywords* — electricity demand, day-ahead forecasting, bias correction, forecast evaluation, asymmetric loss
+
+[Data](#2-data-and-study-design) · [Methods](#3-methods) · [Results](#4-results) · [Decision analysis](#5-decision-analysis) · [Reproducibility](#reproducibility)
 
 ![Hourly electricity demand in 2025. Texas sustained high afternoon demand across the summer, while New England saw a shorter peak in late June.](docs/load-atlas.png)
 
-*Each column shows one day from midnight to 11 p.m. local time. Darker shades mean higher demand within each grid. The two scales differ. Blank cells mark missing readings or excluded dates.* EIA-930 · [Texas data](results/station4/final_2025/hourly_predictions/erco__ridge_compact__none.csv) · [New England data](results/station4/final_2025/hourly_predictions/isne__ridge_compact__none.csv)
+*Hourly demand in 2025.* Each column represents one local day. Darker shades indicate higher demand within each grid. The two color scales differ. Blank cells denote missing readings or excluded dates. Source — EIA-930 data for [Texas](results/station4/final_2025/hourly_predictions/erco__ridge_compact__none.csv) and [New England](results/station4/final_2025/hourly_predictions/isne__ridge_compact__none.csv).
 
-[Key Findings](#key-findings-at-a-glance) · [Managerial Implications](#managerial-implications) · [Research Contribution & AI-Assisted Workflow](#research-contribution--ai-assisted-workflow) · [Quick Verification](#quick-verification-no-pytorch-required) · [Technical Notes](docs/TECHNICAL_NOTES.md) · [Data Provenance & Archive](docs/DATA_AND_ARCHIVE.md)
+## 1. Introduction
 
----
+While reviewing the literature on ARIMA and LSTM models, I wanted to see how the methods I had studied would perform on real data. Electricity demand gave me a way to check each prediction. I could reconstruct what a forecaster would have known the previous morning, issue a forecast for each hour of the next day, and compare it with the load the grid subsequently recorded.
 
-## Research Motivation
+That exercise raised a practical question. If a model repeatedly underestimates demand at 6 p.m., how much of that error should I carry into tomorrow’s forecast? Research on adaptive load forecasting has examined how models respond to abrupt changes in consumption (Obst et al., 2021). I focused on a simpler intervention that leaves the fitted model in place and adjusts its output using recent errors.
 
-My earlier literature review on ARIMA-based and LSTM-based electricity forecasting led me to a question I wanted to investigate empirically: how would the methods and principles I had studied perform when applied to real data under realistic forecasting constraints?
+I compared forecasting models under a common information cutoff, measured how much rolling correction narrowed their accuracy gaps, and examined when a lower average error still left a planner exposed to shortages.
 
-I initiated this project to explore that question through an end-to-end empirical study—from collecting public data and building leakage-checked models to generating forecasts and checking them against actual outcomes. Electricity demand offered a particularly useful setting because forecasts could be systematically evaluated against subsequently observed load, forming a self-verifying workflow.
+## 2. Data and study design
 
-As the study progressed, my interest expanded to whether historical forecasting errors could improve future predictions without retraining, and whether greater accuracy would translate into better operational decisions.
+I combined hourly demand from the U.S. Energy Information Administration’s Form EIA-930 with archived NOAA Global Forecast System (GFS) temperature forecasts and lagged ECMWF ERA5 weather data. I studied the ERCOT grid in Texas and the ISO New England grid, identified in the source data as ERCO and ISNE. The public load records span 2019–2025. The final supervised training schedule covered 1,066 eligible forecast dates in 2022–2024.
 
----
+For each target day $D$, I simulated a forecast for all 24 hours of $D$, issued at 10 a.m. local time the previous day ($D-1$). With a two-hour reporting delay, the latest usable load interval ended at 8 a.m. I allowed five hours for GFS delivery and applied a five-day lag to ERA5 timestamps. The [technical notes](docs/TECHNICAL_NOTES.md) explain the weather intervals and regional features.
 
-## Key Findings at a Glance
+**Table 1. Evaluation windows in 2025.** Counts refer to days with at least one valid load observation.
 
-Using public `2019–2025` grid load (`EIA-930`), archived weather forecasts (`NOAA GFS`), and 5-day lagged weather reanalysis (`ECMWF ERA5`) across **Texas (`ERCOT` / `ERCO`)** and **New England (`ISO-NE` / `ISNE`)**, models are trained on `2022–2024` (`1,066` valid origins) and evaluated once on `2025` under a simulated `10:00 AM D−1` cutoff across the full year (`W1`: Jan 1 – Dec 31), early ramp-up (`W2`: Jan 1 – Jan 29), and stable 28-day history window (`W3`: Jan 30 – Dec 31). Both grids carry equal empirical weight:
+| Window | Local dates | Purpose | Texas | New England |
+|:---|:---|:---|---:|---:|
+| W1 | Jan 1 – Dec 31 | Full year | 361 | 363 |
+| W2 | Jan 1 – Jan 29 | Building the error history | 29 | 29 |
+| W3 | Jan 30 – Dec 31 | Full 28-day history | 332 | 334 |
 
-1. **Rolling correction improved forecasts in Texas, with limited evidence of improvement in New England.**
-   During the stable `2025` evaluation window (`W3`), ordinary 28-day hourly median error correction (`med28d`) reduced linear `Ridge` daily MAE by **`18.47%`** (`−458.63 MW`, `Holm p = 7.79e−5`) in Texas (`332` valid days) without retraining the model. The same approach produced no statistically clear overall improvement in New England (`−11.58 MW`, `Holm p = 1.0000`, `334` valid days).
+Together, W2 and W3 cover the full evaluation year. I excluded both daylight-saving transition dates and left missing targets unfilled. Texas had two further days without observed load. New England had two days with 23 valid hours. Analyses requiring a complete 24-hour profile therefore use 332 W3 days in each region.
 
-2. **Average improvements concealed day-to-day risks.**
-   Temperature-weighted 28-day correction (`S2`) reduced `Ridge` average daily MAE by **`23.17%`** relative to uncorrected `Ridge` in Texas `W3`, yet still worsened daily MAE on **`110` of `332` evaluation days (`33.13%`)**. In New England `W3`, `S2` increased average excess degradation error relative to `med28d` (`+13.39 MW`, `334` valid days) and adjacent-hour load-change MAE relative to uncorrected `Ridge` (`+20.63 MW`, `332` complete 24-hour days).
+I fixed the model specifications, tuning parameters and eight primary comparisons (P1–P8) internally before evaluating 2025 forecast errors. There was no external preregistration. I label analyses developed after seeing those errors as exploratory.
 
-3. **Greater forecasting accuracy did not guarantee lower decision costs.**
-   In New England `W3`, ordinary `med28d` reduced hourly MAE by **`1.55%`** while increasing stylized simulated operating costs by **`5.87%`** when under-forecasting was twice as costly as over-forecasting (`2:1`, `45 USD/MWh` base over-forecast cost).
+## 3. Methods
 
-![How Rolling Error Correction Can Help or Hurt Forecasts](results/station4/figures/hero_rolling_correction_examples.png)
+### 3.1 Baseline forecasts
 
-*Figure 0 (Illustrative Overview). Actual hourly load versus baseline `Ridge` and temperature-weighted rolling correction (`S2`) under the simulated `10:00 AM D−1` cutoff on two calendar anchors (`30 Jan` = first full 28-day pool; `1 Apr` = start of Q2). Both dates were chosen after observing 2025 results to illustrate how correction can worsen or improve daily MAE—not as prespecified case studies. Full `W3` mean summaries in the column headers reflect the `332`-day Texas and `334`-day New England evaluation windows (`no clear gain` in New England refers to the exploratory `S2` vs. raw `Ridge` comparison, `−7.87 MW`, 95% CI `[−40.24, +21.81] MW`, distinct from `P8`).*
+I fitted a separate ridge regression for each local hour $h$. Let $x_{d,h}$ denote the transformed features available at the forecast cutoff, $z_{d,h}$ the standardized load, and $\mathcal T_h$ the training dates with a valid target for that hour. I estimated an intercept and coefficients by minimizing
 
----
+$$
+(\hat b_h,\hat\beta_h)=\arg\min_{b,\beta}
+\left\{\sum_{d\in\mathcal T_h}(z_{d,h}-b-x_{d,h}^{\top}\beta)^2
++\alpha\lVert\beta\rVert_2^2\right\}.
+\tag{1}
+$$
 
-## Study Design & Evidence Hierarchy
+The penalty limits the size of the fitted coefficients. The features combine recent load, weather and calendar information. I estimated all scaling parameters on training data and converted predictions back to megawatts (MW). The Texas specification used 34 features and $\alpha=5.337$. New England used 38 features and $\alpha=0.01$.
 
-To keep confirmatory evidence separate from post-hoc diagnostics and stylized simulations, this study is organized around one shared foundation and three linked modules:
+I also evaluated dynamic regression with autoregressive errors (SARIMAX), gradient-boosted trees, a three-seed LSTM ensemble and a five-neighbor similar-day forecast. These models use different features and representations of recent demand. The comparisons measure the performance of those particular specifications.
 
-| Component | Focus | Evidence Tier |
-| :--- | :--- | :--- |
-| **Foundation: Data & Evaluation** | Simulated `10:00 AM D−1` cutoff, archived `GFS` forecast temperature, `5`-day lagged `ERA5` auxiliary weather, unimputed `EIA-930` targets, and an internally frozen experimental protocol prior to the 2025 holdout evaluation. | Shared empirical protocol |
-| **Module 1: Accuracy & Correction** | Concrete model specifications (`Ridge`, `SARIMAX`, `HistGB`, `LSTM`, `SimilarDay`) and training-free rolling correction (`med28d`, `S2`) across `W1` and `W3`. | **Core confirmatory (`P1–P8`, Holm-adjusted)** + matched exploratory checks |
-| **Module 2: Reliability & Risk** | Daily-level vs. intraday-shape decomposition, daily worsening rates, all-24-hour failures, ramp trade-offs, and `Top-20% / 5% / 1%` load tails. | **Core extension** (`P6` confirmatory + post-hoc exploratory diagnostics) |
-| **Module 3: Decision Value** | Asymmetric Newsvendor penalties (`1:1` to `3:1`) and interaction between rolling correction and 2024 residual-quantile calibration. | **Stylized simulation extension** (exploratory, unadjusted) |
+### 3.2 Learning from past errors
 
-**How the two causal correction rules work (at `10:00 AM D−1`):**
-- **Ordinary 28-day median (`med28d`):** For each target hour `00:00–23:00`, adds the median realized residual (`actual − raw forecast`) over the most recent `28` complete days already published by `D−2`. During `W2` (`Jan 1–29`), both rules use all complete days observed so far (`0` to `27` days).
-- **Temperature-weighted 28-day median (`S2`):** Uses the same causal `28`-day pool, weighting each historical day `d` by forecast daily-mean temperature proximity to target day `D`: $w_d = \exp\!\left(-|T^{\text{fcst}}_D - T^{\text{fcst}}_d| / 4\right)$ with fixed scale $\tau = 4\,^\circ\text{C}$ (fixed prior to the final holdout evaluation).
+Let $y_{d,h}$ be observed load and $\hat y^{(0)}_{d,h}$ the original forecast. I define the residual as actual minus forecast, so a positive residual means the model predicted too little demand. I add the estimated correction $c_{D,h}$ to the original forecast.
 
-**Scope of the Frozen Experimental Protocol:** Prior to evaluating `2025` forecast errors, I internally froze model specifications, hyperparameters, and the `P1–P8` primary test family (no external preregistration). The committed [frozen protocol manifest](results/station4/frozen_manifest.json) (version `V4`; exact 8-asset scope detailed in [TECHNICAL_NOTES.md](docs/TECHNICAL_NOTES.md#14-definition--scope-of-frozen-experimental-protocol-v4)) verifies SHA-256 digests for eight pre-evaluation protocol assets plus `10` locked model hyperparameters; it does not directly hash `2025` prediction CSVs, post-hoc exploratory scripts, figures, or documentation.
+$$
+e_{d,h}=y_{d,h}-\hat y^{(0)}_{d,h},
+\qquad
+\hat y^{(c)}_{D,h}=\hat y^{(0)}_{D,h}+c_{D,h}.
+\tag{2}
+$$
 
----
+For each model and grid, I used the most recent 28 complete days available by the cutoff, denoted by $\mathcal H_D$. The latest eligible date was $D-2$. I skipped incomplete days and looked further back. I reset the history on January 1, 2025. With no eligible day I used zero correction, then used all available days until the history reached 28. I always computed residuals from the original forecasts, so earlier corrections never fed back into the history.
 
-## Module 1: Forecasting Performance & Rolling Error Correction
+**Ordinary median.** For each hour I used the median residual at that same hour on previous days.
 
-All primary models obey the same `10:00 AM D−1` cutoff, but differ in feature subsets and history handling (for example, `Ridge` uses `38` tabular features in `ISNE` / `34` in `ERCO`, whereas `SARIMAX` drops explicit `load_*` and intraday harmonics in favor of Kalman state filtering). Comparisons therefore evaluate **concrete forecasting specifications**, not abstract model complexity in isolation.
+$$
+c^{(M)}_{D,h}=\operatorname{median}_{d\in\mathcal H_D} e_{d,h}.
+\tag{3}
+$$
 
-### Internally Pre-Frozen 2025 Confirmatory Tests (`P1–P8`)
+For example, if the median residual at 6 p.m. were +300 MW, I would raise tomorrow’s 6 p.m. forecast by 300 MW. Each of the other hours receives its own adjustment.
 
-Negative values favor the candidate. `P1–P5`, `P7`, and `P8` use two-sided HLN Diebold–Mariano tests (`HAC lag = 6`) on daily MAE with 7-day block-bootstrap 95% intervals; `P6` uses a 7-day block-bootstrap ratio test over the `1,594` top-20% observed load hours (`159` of `332` valid days). Family-wise Holm adjustment uses exact unrounded p-values at $\alpha = 0.05$.
+**Temperature-weighted median (S2).** I used the mean of each day’s 24 hourly GFS temperature forecasts, denoted by $\bar T_d$. A historical day with a temperature forecast close to tomorrow’s receives more weight. The temperature scale was fixed at $\tau=4\,^{\circ}\mathrm{C}$.
 
-| ID | Grid / Window | Candidate vs. Reference | Metric | $\Delta$ (Cand − Ref) | 95% CI (MW) | $p_{\text{Holm}}$ | Verdict |
-| :---: | :---: | :--- | :--- | ---: | :---: | :---: | :--- |
-| **P1** | New England `W1` (`363d`) | `LSTM (3-Seed)` vs. `Ridge` | Daily MAE | `+8.27 MW` | `[−19.69, +38.22]` | `1.0000` | No clear difference |
-| **P2** | New England `W1` (`363d`) | `SimilarDay (K=5)` vs. `Ridge` | Daily MAE | `−22.88 MW` | `[−73.48, +23.11]` | `1.0000` | No clear difference |
-| **P3** | Texas `W1` (`361d`) | `SARIMAX (MLE)` vs. `Ridge` | Daily MAE | **`−697.34 MW`** | `[−941.35, −479.40]` | **`3.40e−8`** | **Reject $H_0$** |
-| **P4** | Texas `W1` (`361d`) | `LSTM (3-Seed)` vs. `Ridge` | Daily MAE | **`+348.53 MW`** | `[+70.74, +614.31]` | **`0.0452`** | **Reject $H_0$** *(HAC-sensitive)* |
-| **P5** | Texas `W3` (`332d`) | `Ridge + med28d` vs. `Ridge` | Daily MAE | **`−458.63 MW`** | `[−671.75, −278.92]` | **`7.79e−5`** | **Reject $H_0$** |
-| **P6** | Texas `W3` (`1,594 h`) | `Ridge + med28d` vs. `Ridge` | Top-20% Under | **`−1,743.64 MW`** | `[−2,116.26, −1,412.75]` | **`0.0030`** | **Reject $H_0$** |
-| **P7** | Texas `W3` (`332d`) | `Ridge + S2` vs. `Ridge + med28d` | Daily MAE | **`−116.84 MW`** | `[−176.22, −40.74]` | **`0.0068`** | **Reject $H_0$** |
-| **P8** | New England `W3` (`334d`) | `Ridge + med28d` vs. `Ridge` | Daily MAE | `−11.58 MW` | `[−38.84, +11.86]` | `1.0000` | No clear difference |
+$$
+w_{D,d}=\exp\!\left(-\frac{\lvert\bar T_D-\bar T_d\rvert}{\tau}\right),
+\qquad
+c^{(S2)}_{D,h}=\operatorname{wmed}_{d\in\mathcal H_D}(e_{d,h},w_{D,d}).
+\tag{4}
+$$
 
-*Notes:* Non-rejection in `P1`, `P2`, and `P8` does not prove statistical equivalence, and a significant gain in Texas alongside a non-significant change in New England does not establish a formally tested regional interaction effect. In post-hoc exploratory HAC lag sensitivity (`lag = 7, 13, 27`), `P3`, `P5`, `P6`, `P7`, and non-rejections `P1, P2, P8` remain unchanged, whereas `P4` fails to reject at `lag ≥ 7` (`p_holm = 0.0583–0.3992`). Relative `W1` full-year daily MAE reductions for Texas `Ridge` were `−16.59%` (`med28d`) and `−21.99%` (`S2`), compared with `−18.47%` and `−23.17%` in `W3` (`P7` tests the additional `−5.77%` reduction from `med28d` to `S2`).
+I sorted the residuals for each hour and selected the first value whose cumulative weight reached half the total. This rule requires a complete set of hourly temperature forecasts for each historical day. The [implementation](src/evaluation/hourly_diagnostics.py) computes both adjustments without refitting. In the exported files, the signed error column records forecast minus actual, the reverse of equation (2).
 
-![Figure 1: Model specifications, rolling error correction, and early-year gap](results/station4/figures/fig1_complexity_correction_and_early_year.png)
+### 3.3 Accuracy, shortfall and statistical inference
 
-- **Matched-rule comparison (`Ridge` vs. `SARIMAX`, exploratory):** In Texas `W3`, `SARIMAX` barely benefited from rolling correction (`+65.93 MW` under `med28d`, `−4.47 MW` under `S2`) because its differenced `(1,1,1)` state filter already adapts to level drift. Applying `S2` to both models narrowed their signed mean gap from `+611.46` to `+40.46 MW` (`Ridge` gained `571.00 MW` more than `SARIMAX`, 7d CI `[−757.36, −395.62]`), yet `mean |daily gap|` remained `545.41 MW` (`184` wins vs. `148` losses) and the `W2` early-year gap remained `+1,065.79 MW`.
-- **External operational benchmark (`EIA-930` balancing authority forecast):** On common valid `W3` hours, official balancing-authority day-ahead forecasts achieved `1,331.34 MW` MAE in Texas (`7,944 h`) and `307.60 MW` in New England (`8,014 h`), compared with `1,901.95` and `736.66 MW` for `Ridge + S2`. Because grid operators hold different weather inputs, station coverage, and issuance timing, this provides an external operational benchmark rather than a theoretical accuracy ceiling.
+For method $m$, I computed the mean absolute error (MAE) over the valid hours $H_d$ of each day. I then averaged paired differences over the same set of valid days $\mathcal D$, giving each day equal weight.
 
----
+$$
+L_d^{(m)}=\frac{1}{\lvert H_d\rvert}\sum_{h\in H_d}\lvert y_{d,h}-\hat y^{(m)}_{d,h}\rvert,
+\qquad
+\Delta_{A,B}=\frac{1}{\lvert\mathcal D\rvert}\sum_{d\in\mathcal D}(L_d^{(A)}-L_d^{(B)}).
+\tag{5}
+$$
 
-## Module 2: Forecast Reliability, Error Structure & Risk
+A negative difference favors method A. For the peak-load test P6, I used the set $P$ of Texas W3 hours at or above the 80th percentile of observed load. The shortfall is zero whenever the forecast meets or exceeds actual load.
 
-Average MAE gains conceal day-to-day failure modes and structural trade-offs uncovered in post-hoc exploratory diagnostics (complete tables in [TECHNICAL_NOTES.md](docs/TECHNICAL_NOTES.md)):
+$$
+U^{(m)}=\frac{1}{\lvert P\rvert}\sum_{(d,h)\in P}
+\max\!\left(y_{d,h}-\hat y^{(m)}_{d,h},0\right).
+\tag{6}
+$$
 
-![Figure 2: Applicability boundaries, monthly sensitivity, and failure risks of S2](results/station4/figures/fig2_s2_temp_gain_and_lomo_robustness.png)
+I used observed load to identify peak hours only after forecasting. The threshold of 65,390.2 MW selected 1,594 hours across 159 days.
 
-- **What correction actually fixes (`~90%` daily level):** Splitting `S2`'s shift into a daily mean level shift (`LevelOnly`) and an intraday shape shift shows that `LevelOnly` alone retains **`90.82%`** of Texas `W3` MAE improvement (`7d` CI `[85.74%, 95.43%]`) and `93.92%` of total MSE reduction. Adding intraday shape adjustments yields modest extra shape MAE improvement (`−88.51 MW` in Texas) while increasing within-day adjacent-hour load-change MAE relative to uncorrected `Ridge` (`+29.92 MW` in Texas; `+20.63 MW` in New England, across `332` complete 24-hour days each).
-- **Routine degradation vs. all-24-hour failures:** In Texas `W3`, `S2` did not clearly reduce how often a day degraded relative to uncorrected `Ridge` (`33.13%` vs. `34.94%` for `med28d`, `110` vs. `116` of `332` days). Its clearest reliability advantage was reducing consecutive all-24-hour degradation from `27` to `12` complete days (`−4.52 pp`). However, auditing those `15` avoided days shows **damage mitigation rather than recovery**: on all `15/15` days, `S2` still had higher daily MAE than uncorrected `Ridge` (`+701.41 MW` mean excess error vs. `+1,614.47 MW` under `med28d`).
-- **Temperature regimes & extreme-load tail boundaries:** In Texas `W3`, `85.29%` of `S2`'s net gain over `med28d` came from the `171` days with daily-mean forecast temperatures below `25 °C`, whereas only `11` days averaged `≥32 °C` (`+23.45 MW`). Separately, in ex-post observed load tails, `S2` improved `Top-20%` and `Top-5%` (`400 h / 82d`) shortfall over `med28d`, but showed **no clear extra shortfall protection over ordinary `med28d` in `Top-1%`** (`80 h / 22d`: `−1.36 MW` MAE, `+17.26 MW` shortfall, 95% CI `[−34.89, +72.14] MW`).
-- **Peak-hour trade-off (`P6` `1,594` hours):** Cutting Texas `Ridge` peak under-forecasting by `1,743.64 MW` (`3,297.15 → 1,553.51 MW`) traded off `+486.77 MW` in higher peak over-forecasting (`256.47 → 743.24 MW`), netting `−1,256.86 MW` in peak MAE.
+For the seven daily comparisons, I used two-sided [Diebold–Mariano tests](src/evaluation/statistical_tests.py) (Diebold & Mariano, 1995) with a small-sample correction (Harvey et al., 1997). I allowed for serial dependence up to six days in the variance estimate. For P6, I resampled seven-day blocks and divided the total difference in shortfall by the number of peak hours in each resample. I calculated 95% confidence intervals from seven-day block resampling and applied Holm’s adjustment to the eight unrounded *p*-values to control the family-wise error rate at 5% (Holm, 1979).
 
----
+## 4. Results
 
-## Module 3: Operational Decision Value (Stylized Simulation)
+### 4.1 Forecast accuracy across the two grids
 
-To examine how forecast improvements translate into asymmetric operational outcomes, this module evaluates a stylized single-period Newsvendor cost model (`45 USD/MWh` over-forecast penalty, `45 × ratio USD/MWh` under-forecast penalty, `1:1` to `3:1`) alongside hourly residual-quantile calibration fitted on `2024` residuals. **All economic cost results below come from stylized simulations rather than realized grid dispatch costs.**
+The ordinary median correction reduced the mean daily MAE of ridge regression (Ridge) in Texas from 2,483.69 to 2,025.06 MW in W3. In New England the estimated reduction was 11.58 MW, with a confidence interval that included zero. These separate tests leave the size of any regional difference uncertain.
 
-![Figure 3: Asymmetric decision costs and calibration overlap](results/station4/figures/fig3_decision_value_asymmetry_and_overlap.png)
+![Two daily load profiles in each grid. Temperature weighting increased the Texas error on January 30 and reduced it on April 1.](results/station4/figures/hero_rolling_correction_examples.png)
 
-- **Asymmetry can invert a small MAE gain:** In New England `W3`, ordinary `med28d` lowered hourly MAE slightly (`−1.55%`) by cutting over-forecasting (`−85.75 MW`) at the expense of higher under-forecasting (`+74.18 MW`). Under the tested cost model, estimated cost differences crossed zero near a `1.156` penalty ratio (`p = 0.9805` at `1.16`—not a statistically significant threshold) and rose to **`+5.87%`** (`[+1.75%, +10.35%]`) at `2:1` and **`+9.84%`** (`[+4.90%, +15.57%]`) at `3:1`.
-- **Upstream correction overlaps with downstream calibration:** In Texas `W3` at `2:1`, ordinary correction cut uncalibrated `Ridge` cost by **`−34.07%`** (`−70,292 USD/h`) and `S2` by **`−37.21%`** (`−76,779 USD/h`). Standalone 2024 residual-quantile calibration alone cut raw `Ridge` cost by **`−40.99%`** (`−84,572 USD/h`). Once each forecast stream was calibrated on its own matched 2024 residuals, adding ordinary correction changed cost by **`+1.44%`** (`[−1.63%, +4.34%]`, direct paired interaction **`+72,048 USD/h`**, 95% CI `[+59,180, +86,131]`), while adding `S2` changed calibrated cost by `−4.12%` (`[−7.98%, +0.26%]`).
+*Illustrative profiles.* I selected January 30, the first day with a full history, and April 1, the start of the second quarter, after inspecting the 2025 results. The columns compare S2 with uncorrected Ridge. In New England that exploratory W3 difference was −7.87 MW (95% CI −40.24 to +21.81). P8 tests the ordinary median. [Vector PDF](results/station4/figures/hero_rolling_correction_examples.pdf)
 
-### Managerial Implications
+**Table 2. Prespecified comparisons on the 2025 holdout.** Each row reports the first method minus the second. The outcome is mean daily MAE except for P6, which measures mean peak-hour shortfall. Median and S2 refer to corrections applied to Ridge.
 
-This study has potential applications in demand forecasting, capacity planning, and inventory management, subject to the stylized simulation scope above:
+| Test | Grid · window | Comparison | Δ (MW) | 95% CI (MW) | Holm *p* |
+|:---|:---|:---|---:|---:|---:|
+| P1 | New England · W1 | LSTM vs. Ridge | +8.27 | [−19.69, +38.22] | 1.0000 |
+| P2 | New England · W1 | Similar day vs. Ridge | −22.88 | [−73.48, +23.11] | 1.0000 |
+| P3 | Texas · W1 | SARIMAX vs. Ridge | −697.34 | [−941.35, −479.40] | 3.40 × 10⁻⁸ |
+| P4 | Texas · W1 | LSTM vs. Ridge | +348.53 | [+70.74, +614.31] | 0.0452 |
+| P5 | Texas · W3 | Median vs. Ridge | −458.63 | [−671.75, −278.92] | 7.79 × 10⁻⁵ |
+| P6 | Texas · W3 | Median vs. Ridge, peak | −1,743.64 | [−2,116.26, −1,412.75] | 0.0030 |
+| P7 | Texas · W3 | S2 vs. median | −116.84 | [−176.22, −40.74] | 0.0068 |
+| P8 | New England · W3 | Median vs. Ridge | −11.58 | [−38.84, +11.86] | 1.0000 |
 
-1. **Test training-free correction before committing to model redevelopment—but check local risks first.** Organizations with existing forecasting systems can evaluate whether recent forecast errors carry persistent, useful corrective information before investing in full model redevelopment. However, even when average accuracy improves, local degradation risks (such as worsening on one-third of Texas days or adding noise in New England) require monitoring.
-2. **Evaluate forecast changes alongside error direction, shortage costs, and excess capacity.** Symmetric MAE alone can hide directional shifts that increase shortage exposure when under-forecasting is more costly than over-forecasting. Decision-oriented evaluation should track directional shortfall, tail periods, and day-level worsening rates alongside average accuracy.
-3. **Coordinate forecast post-processing with existing safety buffers.** Safety stocks or reserve margins calibrated from historical forecast residuals may already absorb systematic forecast bias, reducing the incremental value of adding upstream rolling correction without joint recalibration. Applications to inventory management remain a proposed extension requiring validation with real supply chain data rather than realized commercial savings.
+*Note.* P3–P7 met the prespecified significance criterion. P4 was sensitive to the lag choice. Increasing the lag from six to seven days raised its adjusted *p* from 0.0452 to 0.0583. P1, P2 and P8 leave statistical equivalence unresolved. [Full results](results/station4/final_2025/station4_primary_p1_p8_holm.csv) · [Lag sensitivity](results/station4/post_unlock_decision_value/exp_post_p1_p8_hac_sensitivity.csv)
 
----
+In Texas, S2 reduced mean daily MAE by a further 5.77% relative to the ordinary median (P7). Against uncorrected Ridge, the reductions were 18.47% for the median and 23.17% for S2 in W3. Including January’s initial learning period, the full-year reductions were 16.59% and 21.99%.
 
-## Key Limitations
+![Full-year and stable-window comparisons, individual model errors in Texas and matched corrections for Ridge and SARIMAX.](results/station4/figures/fig1_complexity_correction_and_early_year.png)
 
-This study covers two U.S. electricity grids and one independent holdout year (`2025`), without external preregistration. Public weather archives (missing archived `2022–2023` GFS humidity and radiation), two-hub geographical weather coverage per grid, potential historical `EIA-930` data revisions, and simulated information-release delays constrain how closely this backtest represents live operations.
+**Figure 1. Model performance and the effect of rolling correction.** Panel A shows the seven daily MAE tests. Panel B compares hourly MAE in Texas. Panel C applies the same correction rule to both models. Intervals show 95% confidence limits.
 
-Observed electricity load may also differ from underlying demand during outages or supply constraints—raising a related question for supply chain forecasting, where recorded sales may underestimate true demand during stockouts. In addition, complete demand-response records, actual grid operating and maintenance costs, and periodic retraining benchmarks are absent, and the compared models differ in feature subsets and history representations rather than isolating abstract model complexity alone. Future research directions—including comparisons against periodic retraining, real inventory decision validation, and censored demand—are outlined in [TECHNICAL_NOTES.md](docs/TECHNICAL_NOTES.md#7-long-term-research-program-roadmap-outside-current-branch-scope).
+### 4.2 How much of the model gap remained?
 
----
+In an exploratory comparison, I applied S2 separately to Ridge and SARIMAX. In Texas W3, Ridge’s MAE fell by 575.47 MW and SARIMAX’s fell by 4.47 MW. Their signed mean gap narrowed from 611.46 to 40.46 MW (95% CI −70.00 to +184.86 for the remaining gap).
 
-## Research Contribution & AI-Assisted Workflow
+The small average gap conceals substantial daily differences. Ridge performed better on 184 days and SARIMAX on 148. The mean **absolute** daily gap was 545.41 MW. During the first 29 days of the year, the signed mean gap was 1,065.79 MW in favor of SARIMAX. [Matched comparisons](results/station4/post_unlock_decision_value/exp_post_matched_ridge_sarimax_gaps.csv)
 
-I initiated this study, defined its research motivation, and guided its scope throughout the project. I questioned the relevance of historical datasets and training windows, raised the importance of distinguishing routine demand from exceptional events, and coordinated staged reviews of the research findings and their limitations. For example, questioning the training-window span and insisting that exceptional events be separated from routine operations led directly to the training-window sensitivity controls and multi-label official event stratification.
+The balancing authorities’ own day-ahead forecasts provide an external benchmark. On the same valid W3 hours, their hourly MAE was 1,331.34 MW in Texas and 307.60 MW in New England. Ridge with S2 recorded 1,901.95 and 736.66 MW, respectively. Operators may have different weather inputs, station coverage and issue times. [Common-hour comparison](results/station4/post_unlock_decision_value/exp_post_w3_common_eia930_alignment.csv)
 
-AI agents contributed technical proposals and carried out most of the programming, model implementation, statistical computations, debugging, and figure generation. They also assisted with literature checks, documentation, and cross-review.
+### 4.3 What improved, and when did correction fail?
 
-I evaluated the proposed research directions, questioned the practical interpretation of results, and made decisions about the project's priorities and scope.
+I separated the S2 adjustment on complete days into a daily level shift $\ell_d$ and an hourly deviation $s_{d,h}$ around that level.
 
----
+$$
+\ell_d=\frac{1}{24}\sum_{h=0}^{23} c^{(S2)}_{d,h},
+\qquad
+s_{d,h}=c^{(S2)}_{d,h}-\ell_d.
+\tag{7}
+$$
 
-## Quick Verification (No PyTorch Required)
+In Texas, applying the daily shift alone retained 90.82% of the full S2 improvement in MAE (95% CI 85.74% to 95.43%). Yet S2 increased the error in predicting changes between adjacent hours by 29.92 MW in Texas and 20.63 MW in New England relative to uncorrected Ridge. Each comparison used 332 complete days. Correcting the general level of demand left a separate problem of predicting how quickly demand changed.
 
-Core verification—checking all `8/8` frozen protocol SHA-256 digests, `10/10` locked model hyperparameters, replaying `P1–P8` directly from saved 2025 hourly predictions, and confirming Hero + 3 core figure regeneration—runs **without PyTorch** and without retraining models. [Download the three core figures as a vector PDF](results/station4/figures/research_figures.pdf).
+![Texas results by forecast temperature, sensitivity to omitting individual months and shortfall at high observed loads.](results/station4/figures/fig2_s2_temp_gain_and_lomo_robustness.png)
+
+**Figure 2. Conditions associated with better or worse correction in Texas.** Panels A and C compare S2 with the ordinary median. Panel B compares Ridge with S2 against uncorrected SARIMAX, omitting one month at a time. These analyses are exploratory.
+
+**Daily reliability.** In Texas, daily MAE exceeded the uncorrected baseline on 116 days with the median and 110 with S2. The number of days with larger errors in every hour fell from 27 to 12. On all 15 days that left this category, S2 still had higher daily MAE than the baseline.
+
+In New England, I measured the downside of correction by averaging daily increases in MAE over all 334 days, counting improvements as zero. This excess MAE rose from 78.61 MW with the median to 92.00 MW with S2, a difference of 13.39 MW. [Daily risk estimates](results/station4/post_unlock_decision_value/exp_post_correction_failure_risk.csv)
+
+**Temperature and peak demand.** The 171 days with forecast mean temperatures below 25 °C accounted for 85.29% of S2’s net Texas gain over the median. Only 11 days averaged at least 32 °C. For the highest 20% of observed loads, the ordinary median cut mean shortfall by 1,743.64 MW (P6) while increasing mean overforecasting by 486.77 MW. In the highest 1% of hours, S2 provided no clear additional shortfall protection over the median (+17.26 MW, 95% CI −34.89 to +72.14, 80 hours across 22 days).
+
+## 5. Decision analysis
+
+I used a single-period newsvendor model to ask whether the same forecast change would help a planner facing unequal penalties for shortages and surplus. For each one-hour interval, let $q$ be planned supply in MW, $y$ observed load and $r$ the ratio of the shortage penalty to the surplus penalty. I set the surplus penalty to 45 USD/MWh and simulated the following cost in dollars per interval.
+
+$$
+C_r(y,q)=45\,\Delta t\left[r\max(y-q,0)+\max(q-y,0)\right],
+\qquad \Delta t=1\ \mathrm{h}.
+\tag{8}
+$$
+
+Figure 3 reports ratios of 1, 1.5, 2 and 3. For the uncalibrated plans I used each forecast directly. For the calibrated plans I added the hourly quantile at probability $r/(1+r)$ from that forecast method’s own 2024 residuals. These estimates describe a hypothetical decision. I did not observe actual dispatch expenditures.
+
+![Simulated cost changes at four penalty ratios in both regions and the additional effect of correction after calibration in Texas.](results/station4/figures/fig3_decision_value_asymmetry_and_overlap.png)
+
+**Figure 3. Asymmetric costs and forecast calibration.** Panel A compares the median correction with raw Ridge. Panel B compares Texas plans before and after calibration at a 2:1 penalty ratio. The exploratory intervals are unadjusted for multiple comparisons. [Figures 1–3 in vector format](results/station4/figures/research_figures.pdf)
+
+In New England, the median correction reduced average overforecasting by 85.75 MW but increased average underforecasting by 74.18 MW. With equal penalties, hourly MAE fell by 1.55%. Once a shortage cost twice as much as a surplus, the extra shortfall outweighed the reduction in surplus. **Simulated cost rose by 5.87%** (95% CI 1.75% to 10.35%).
+
+In Texas, at the same 2:1 ratio, the median correction reduced simulated cost by 34.07% and S2 by 37.21% relative to raw Ridge. Calibrating raw Ridge alone reduced cost by 40.99%. Relative to that calibrated baseline, the corresponding changes were +1.44% for the calibrated median and −4.12% for calibrated S2. Both 95% intervals included zero (−1.63% to +4.34% and −7.98% to +0.26%, respectively). [Paired cost estimates](results/station4/post_unlock_decision_value/exp_mod3_paired_cost_bootstrap.csv)
+
+## 6. Discussion and limitations
+
+### Managerial implications
+
+For a team that already issues forecasts, I would first record the original prediction, the correction and the eventual outcome side by side. Before adopting the correction, I would check how often it makes the day worse, whether it deepens shortages at peak hours, and whether existing reserve or inventory rules already compensate for the same bias.
+
+The distinction between observed load and underlying demand also matters. A power outage can suppress metered load even when customers still need electricity. A stockout can similarly suppress observed sales. Treating either shortfall as evidence of weaker demand could lower the next forecast precisely when supply recovers. Testing that possibility requires outage or stockout records and a measure of unmet demand.
+
+### Limits of the evidence
+
+I evaluated two grids and one holdout year. I represented each grid with two weather locations. The early GFS archive lacked humidity and radiation for 2022–2023, and public load records may include revisions unavailable at the time of forecasting. The simulated publication delays cannot recover every historical data release.
+
+Two of the 24 New England SARIMAX fits issued convergence warnings. I retained both under the fixed protocol. I had no periodic retraining benchmark, complete demand-response records or observed operating costs. Testing a new year or grid, comparing periodic retraining and validating the inventory example with actual orders and stockouts are [open research questions](docs/TECHNICAL_NOTES.md#7-long-term-research-program-roadmap-outside-current-branch-scope).
+
+## 7. Conclusion
+
+In Texas, recent errors helped correct the general level of the next day’s load and narrowed the average gap between Ridge and SARIMAX. The same median rule produced little evidence of an overall gain in New England. My main practical finding is that the value of correction depends on which errors it removes. A planner who pays more for shortages can be worse off even when the average forecast is closer to observed demand.
+
+## References
+
+- Diebold, F. X., & Mariano, R. S. (1995). [Comparing predictive accuracy](https://doi.org/10.1080/07350015.1995.10524599). *Journal of Business & Economic Statistics, 13*(3), 253–263.
+- Harvey, D., Leybourne, S., & Newbold, P. (1997). [Testing the equality of prediction mean squared errors](https://doi.org/10.1016/S0169-2070(96)00719-4). *International Journal of Forecasting, 13*(2), 281–291.
+- Holm, S. (1979). [A simple sequentially rejective multiple test procedure](https://www.jstor.org/stable/4615733). *Scandinavian Journal of Statistics, 6*(2), 65–70.
+- Obst, D., de Vilmarest, J., & Goude, Y. (2021). [Adaptive methods for short-term electricity load forecasting during COVID-19 lockdown in France](https://doi.org/10.1109/TPWRS.2021.3067551). *IEEE Transactions on Power Systems, 36*(5), 4754–4763.
+
+## Research contribution and AI use
+
+I initiated the study, set its scope and evaluated the proposed explanations. My questions about how much training history to use and how to distinguish routine demand from exceptional events led to the training-window comparisons and the event analysis. I coordinated the reviews and decided which findings the evidence supported.
+
+AI agents proposed technical approaches and carried out most of the programming, model implementation, statistical calculations, debugging and figure generation. They also assisted with literature checks, documentation and cross-review.
+
+## Reproducibility
+
+The [verification script](scripts/verify_public_results.py) checks eight file fingerprints and ten model parameters, replays P1–P8 from saved hourly forecasts and tests figure generation. It runs without PyTorch or model retraining. The [frozen manifest](results/station4/frozen_manifest.json) covers selected pre-evaluation assets. The [scope of the protocol](docs/TECHNICAL_NOTES.md#14-definition--scope-of-frozen-experimental-protocol-v4) explains why the 2025 predictions, exploratory work, figures and text are outside that fingerprint check.
+
+<details>
+<summary>Run the verification on Windows (PowerShell, Python 3.10–3.12)</summary>
+
+Run these commands from the repository root. The fourth step is optional and overwrites the local figure exports.
 
 ```powershell
 # 1. Create a lightweight verification environment (Python 3.10–3.12)
 python -m venv .venv-verify
 .\.venv-verify\Scripts\python.exe -m pip install -r requirements-verify.txt
 
-# 2. Run the PyTorch-free core verification (frozen protocol integrity + P1-P8 replay + figure checks)
+# 2. Run the PyTorch-free core verification
 .\.venv-verify\Scripts\python.exe scripts/verify_public_results.py
 
 # 3. Run PyTorch-free pytest replay & frozen-protocol static tests
 .\.venv-verify\Scripts\python.exe -B -m pytest -p no:cacheprovider tests/test_metrics_and_cost.py -k "replay_saved_primary_results or v4_frozen_manifest_static" -q
 
-# 4. (Optional) Regenerate Hero figure and the 3 core figures in-place
+# 4. (Optional) Regenerate the illustrative profiles and Figures 1-3 in-place
 .\.venv-verify\Scripts\python.exe -m src.experiments.generate_hero_figure
 .\.venv-verify\Scripts\python.exe -m src.experiments.generate_core_figures
 ```
 
-On **macOS / Linux**, use the equivalent virtual-environment Python path (the verification commands were tested on Windows and have not been directly run on macOS/Linux):
+</details>
+
+<details>
+<summary>Run the verification on macOS or Linux</summary>
+
+I tested the commands on Windows. These are the corresponding commands for macOS and Linux.
 
 ```bash
 python3 -m venv .venv-verify
@@ -170,40 +268,22 @@ python3 -m venv .venv-verify
 .venv-verify/bin/python scripts/verify_public_results.py
 ```
 
-The remaining `pytest` and figure-regeneration commands above can be run with `.venv-verify/bin/python` in place of `.\.venv-verify\Scripts\python.exe`.
+</details>
 
-**What requires full dependencies or the separate research archive?**
-- Running the full `pytest` suite (`35` tests total, including `SARIMAX`/`HistGB`/`LSTM` causality canaries and final holdout runner guard tests) requires `requirements.txt` (which includes `scikit-learn`, `statsmodels`, `holidays`, and `torch`). Tests requiring `torch` or archived processed datasets (`data/processed/*.csv`) explicitly report as `SKIPPED` rather than silently passing.
-- Recomputing all `25` post-hoc exploratory outputs (24 CSV files and one JSON file) (`src.experiments.station4_post_unlock_decision_analysis`) or retraining models from scratch requires the full research archive (`54` 2025 hourly CSVs, `12` 2024 calibration CSVs across `station3`/`station35`, and `2019–2025` processed/raw datasets), documented in [DATA_AND_ARCHIVE.md](docs/DATA_AND_ARCHIVE.md).
+<details>
+<summary>Research files, full dependencies and archive requirements</summary>
 
----
+| Resource | Contents |
+|:---|:---|
+| [Technical notes](docs/TECHNICAL_NOTES.md) | Model specifications, sensitivity analyses, evidence tables, literature and research reflections |
+| [Data and archive](docs/DATA_AND_ARCHIVE.md) | Dataset provenance, processing, attribution and the separate research archive |
+| [Configuration](configs/) and [source code](src/) | Forecast schedules, features, models, evaluation and event definitions |
+| [2025 holdout results](results/station4/final_2025/) | Summary tables and 17 published hourly prediction series |
+| [Exploratory results](results/station4/post_unlock_decision_value/) | 24 tables and one verification record |
+| [Tests](tests/) and [full dependencies](requirements.txt) | Checks for information leakage, metric calculations and protocol integrity |
 
-## License & Data Attribution
+The full test suite requires additional dependencies. Tests requiring unavailable PyTorch or archived datasets report a skip. Full retraining and regeneration of all exploratory results require the separate archive, including the complete set of 54 hourly prediction files, 12 calibration files and the underlying datasets.
 
-Original source code and documentation in this repository are released under the [MIT License](LICENSE). Third-party public datasets (`EIA-930`, Open-Meteo `NOAA GFS`, and `ECMWF ERA5` reanalysis) and derived data outputs remain subject to their respective upstream licenses and attribution requirements detailed in [DATA_AND_ARCHIVE.md](docs/DATA_AND_ARCHIVE.md).
+</details>
 
----
-
-## Repository Map & Documentation
-
-```text
-./
-├── LICENSE                                    # Standard MIT License (original code & documentation)
-├── README.md                                  # Concise main overview (this file)
-├── docs/
-│   ├── TECHNICAL_NOTES.md                     # Detailed specs, disclosures, exploratory tables, roadmap & reflections
-│   ├── DATA_AND_ARCHIVE.md                    # Data provenance, licenses, public-subset vs. full-archive manifest
-│   └── STATION1..3*.md                        # Historical 2022–2024 development audit records
-├── configs/                                   # Frozen protocol configs & official_events_2022_2025.yaml
-├── scripts/verify_public_results.py           # PyTorch-free frozen-protocol, P1–P8 replay, & figure verifier
-├── src/                                       # Data, splits, features, models, evaluation, & experiment scripts
-├── tests/                                     # Automated leakage, metric, replay, & protocol guard tests
-├── data/                                      # Provenance manifest.json & quality_report.json (bulk CSVs archived)
-└── results/
-    ├── station3/                              # Locked 2024 model hyperparameter record & 2 SARIMAX MLE calibration CSVs
-    └── station4/
-        ├── frozen_manifest.json               # Committed frozen protocol manifest (8 pre-evaluation SHA-256 digests)
-        ├── figures/                           # Hero figure (PNG/PDF) + 3 core figures (450 dpi PNG + vector PDF)
-        ├── final_2025/                        # Final 2025 holdout summary CSVs + 17 core hourly prediction CSVs
-        └── post_unlock_decision_value/        # 25 post-hoc exploratory & stylized decision CSVs/JSON
-```
+Original code and documentation are available under the [MIT License](LICENSE). The [data attribution notes](docs/DATA_AND_ARCHIVE.md) describe the terms for EIA-930, NOAA GFS and ECMWF ERA5 data, including weather data obtained through Open-Meteo.
