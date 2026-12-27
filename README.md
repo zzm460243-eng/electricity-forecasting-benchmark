@@ -41,7 +41,7 @@ Using public `2019–2025` grid load (`EIA-930`), archived weather forecasts (`N
 
 ![How Rolling Error Correction Can Help or Hurt Forecasts](results/station4/figures/hero_rolling_correction_examples.png)
 
-*Figure 0 (Illustrative Overview). Actual hourly load versus baseline `Ridge` and temperature-weighted rolling correction (`S2`) on two calendar anchors (`30 Jan` = first full 28-day pool; `1 Apr` = start of Q2). Dates were chosen after observing 2025 results to illustrate both improvement and degradation—not as prespecified case studies. Long-run performance is evaluated across the full windows below.*
+*Figure 0 (Illustrative Overview). Actual hourly load versus baseline `Ridge` and temperature-weighted rolling correction (`S2`) under the simulated `10:00 AM D−1` cutoff on two calendar anchors (`30 Jan` = first full 28-day pool; `1 Apr` = start of Q2). Both dates were chosen after observing 2025 results to illustrate how correction can worsen or improve daily MAE—not as prespecified case studies. Full `W3` mean summaries in the column headers reflect the `332`-day Texas and `334`-day New England evaluation windows (`no clear gain` in New England refers to the exploratory `S2` vs. raw `Ridge` comparison, `−7.87 MW`, 95% CI `[−40.24, +21.81] MW`, distinct from `P8`).*
 
 ---
 
