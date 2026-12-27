@@ -1,0 +1,122 @@
+# Unified Configuration for the U.S. Day-Ahead Electricity Load Forecasting Empirical Study
+# Unifies temporal boundaries across Station 2, Station 3, and Station 4 (Final 2025 Verification).
+
+project:
+  name: "electricity-forecasting-benchmark"
+  primary_grid: "ISNE"
+  secondary_grid: "ERCO"
+  random_seeds: [42, 102, 202]
+
+data:
+  eia930_base_url: "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles"
+  era5_archive_url: "https://archive-api.open-meteo.com/v1/archive"
+  era5_model: "era5"
+  forecast_archive_url: "https://previous-runs-api.open-meteo.com/v1/forecast"
+  forecast_model: "gfs_seamless"
+  forecast_start_date: "2022-01-01"
+  years: [2019, 2020, 2021, 2022, 2023, 2024, 2025]
+  include_2026_boundary_days: 2
+  raw_dir: "data/raw"
+  processed_dir: "data/processed"
+  main_start_utc: "2021-01-01T00:00:00Z"
+  main_end_utc: "2026-01-01T12:00:00Z"
+  full_start_utc: "2019-01-01T00:00:00Z"
+  full_end_utc: "2026-01-01T12:00:00Z"
+  grids:
+    ISNE:
+      name: "ISO New England"
+      timezone: "America/New_York"
+      phys_min_mw: 5000.0
+      phys_max_mw: 35000.0
+      weather_hubs:
+        - { name: "Boston_MA", lat: 42.3601, lon: -71.0589, weight: 0.65 }
+        - { name: "Hartford_CT", lat: 41.7658, lon: -72.6734, weight: 0.35 }
+    ERCO:
+      name: "ERCOT (Texas)"
+      timezone: "America/Chicago"
+      phys_min_mw: 15000.0
+      phys_max_mw: 105000.0
+      weather_hubs:
+        - { name: "Dallas_FortWorth_TX", lat: 32.7767, lon: -96.7970, weight: 0.50 }
+        - { name: "Houston_TX", lat: 29.7604, lon: -95.3698, weight: 0.50 }
+
+dispatch:
+  # Fixed 10:00 AM local day-ahead dispatch on day D-1 forecasting day D (00:00–23:00 local).
+  local_dispatch_hour: 10
+  load_publication_buffer_hours: 2    # Latest available load row at 10:00 local is 07:00 local ([07:00, 08:00))
+  nwp_delivery_lag_hours: 5           # 00:00–05:00 local uses previous_day1; 06:00–23:00 uses previous_day2
+  era5_publication_lag_hours: 120     # 5-day preliminary ERA5 release delay
+  common_gfs_required_cols: ["fcst_temp_d1_c", "fcst_temp_d2_c"]
+
+  # UNIFIED TWO-PHASE TEMPORAL SPLITS (enforces >= 1-day seam gap so prev.target_max <= next.load_avail_min)
+  # 1. Development Phase (Stations 2 & 3 — identical training, tuning, and 333-day 2024 evaluation dates)
+  development_splits:
+    sub_train_start: "2022-01-01"
+    sub_train_end: "2023-06-29"       # 1-day seam gap before 2023-07-01 dispatch (2023-06-30 10:00)
+    sub_tune_start: "2023-07-01"
+    sub_tune_end: "2023-12-31"        # Hyperparameter selection (K = 12 candidate trials per model family)
+    dev_train_start: "2022-01-01"
+    dev_train_end: "2023-12-31"       # Locked-hyperparameter refit (723 common GFS-valid days)
+    dev_eval_start: "2024-02-01"      # Starts 2024-02-01 (100% continuous GFS archive; 1-month gap after 2023-12-31)
+    dev_eval_end: "2024-12-31"        # 333 complete 24h non-DST days (7,992 hourly targets per grid)
+
+  # 2. Final Independent Verification Phase (Station 4 — sealed until Station 3/3.5 choices are frozen)
+  final_verification_splits:
+    cal_eval_start: "2024-03-01"      # Unified 303 complete days (2024-03-01..2024-12-30) aligned across none/median_28d/S2
+    cal_eval_end: "2024-12-30"        # Note: 2024 residuals were also inspected during Stations 2-3.5 development
+    cal_expected_complete_days: 303
+    final_train_start: "2022-01-01"
+    final_train_end: "2024-12-30"     # 1-day seam gap before 2025-01-01 dispatch (2024-12-31 10:00)
+    final_test_start: "2025-01-01"
+    final_test_end: "2025-12-31"      # 363 complete 24h non-DST days (8,712 hourly targets per grid)
+
+tasks:
+  hourly:
+    freq: "h"
+    step_hours: 1.0
+    horizon: 24
+    seasonal_period: 24
+    weekly_period: 168
+    lookback: 168
+    peak_load_quantile: 0.80          # Top 20% actual load hours designated as high-load / peak periods
+    small_train_days: 180
+    large_train_days: 1095
+  daily:
+    freq: "D"
+    step_hours: 24.0
+    horizon: 7
+    seasonal_period: 7
+    lookback: 28
+    small_train_len: 180
+    large_train_len: 1095
+    val_len: 84
+    test_len: 28
+    n_folds: 4
+    target_test_year: 2025
+
+features:
+  hdd_base_temp_c: 18.0
+  cdd_base_temp_c: 22.0
+  spline_n_knots: 5
+  spline_degree: 3
+  scenario_temp_sigma_base_c: 0.8
+  scenario_temp_sigma_per_day_c: 0.25
+  scenario_rh_sigma_pct: 5.0
+  scenario_rad_rel_sigma: 0.12
+
+tuning:
+  symmetric_budget_trials: 12         # Identical hyperparameter candidate count across tunable families
+
+statistics:
+  bootstrap_block_days: 7
+  bootstrap_n_resamples: 2000
+  alpha: 0.05
+
+decision_impact_scenarios:
+  currency: "USD"
+  under_forecast_cost_per_mwh: 90.0
+  over_forecast_cost_per_mwh: 45.0
+  marginal_peaker_co2_t_per_mwh: 0.45
+  reference_peak_gw: 1.0
+  asymmetry_sensitivity_ratios: [1.0, 1.5, 2.0, 3.0]
+  conformal_alpha: 0.10

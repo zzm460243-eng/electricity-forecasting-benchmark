@@ -1,0 +1,12 @@
+scope,grid,window,comparison,metric,delta_mw,ci95_low_mw,ci95_high_mw,p_unadjusted_exact
+exploratory_no_fwer_claim,ISNE,W1,HistGB_Compact(none) vs Ridge_Compact(none),overall_daily_mae_mw,36.14,5.21,64.87,0.015446725882338901
+exploratory_no_fwer_claim,ERCO,W1,HistGB_Compact(none) vs Ridge_Compact(none),overall_daily_mae_mw,-136.91,-288.75,24.48,0.08164328929569789
+exploratory_no_fwer_claim,ERCO,W1,SimilarDay_Expanding_K5(none) vs Ridge_Compact(none),overall_daily_mae_mw,1104.26,815.07,1417.63,4.879480160722853e-13
+exploratory_no_fwer_claim,ERCO,W3,LSTM_FullRefit_3SeedEns(median_28d_complete) vs LSTM_FullRefit_3SeedEns(none),overall_daily_mae_mw,-517.69,-741.04,-331.34,2.2062070981807546e-06
+exploratory_no_fwer_claim,ERCO,W3,LSTM_FullRefit_3SeedEns(temp_weighted_28d_complete) vs LSTM_FullRefit_3SeedEns(median_28d_complete),overall_daily_mae_mw,-147.74,-205.08,-61.8,0.0003253110881468071
+exploratory_no_fwer_claim,ERCO,W3,Ridge_Compact(temp_weighted_28d_complete) vs Ridge_Compact(median_28d_complete),peak20_under_mean_mw,-125.09,-194.74,-64.1,0.0029985007496251873
+exploratory_no_fwer_claim,ERCO,W3,Ridge_Compact(temp_weighted_28d_complete) vs Ridge_Compact(median_28d_complete),peak5_under_mean_mw,-97.94,-182.75,-50.23,0.017491254372813594
+exploratory_no_fwer_claim,ERCO,W3,Ridge_Compact(temp_weighted_28d_complete) vs Ridge_Compact(median_28d_complete),peak1_under_mean_mw,17.26,-34.89,72.14,0.5362681340670336
+exploratory_no_fwer_claim,ERCO,W3,Ridge_Compact(mean_28d_complete) vs Ridge_Compact(median_28d_complete),overall_daily_mae_mw,15.76,-31.13,61.82,0.5207191725393413
+exploratory_no_fwer_claim,ISNE,W1,EqualComb_Ridge_HistGB_LSTM(none) vs Ridge_Compact(none),overall_daily_mae_mw,-13.29,-29.87,2.94,0.10618746457906063
+exploratory_no_fwer_claim,ERCO,W1,Comb_Ridge_SARIMAX(none) vs SARIMAX_DynamicReg(none),overall_daily_mae_mw,185.49,78.42,304.65,0.0011831639669727285

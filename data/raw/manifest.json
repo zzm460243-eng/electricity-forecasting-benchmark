@@ -1,0 +1,125 @@
+{
+  "downloaded_at_utc": "2026-12-24T08:19:20.904609+00:00",
+  "source_load": "U.S. DOE EIA Form EIA-930 Hourly Electric Grid Monitor (raw reported Demand MW)",
+  "source_reanalysis_weather": {
+    "provider": "Open-Meteo Historical Weather API with explicit models=era5 (ECMWF ERA5)",
+    "publication_lag_note": "Preliminary ERA5 reanalysis has ~5-day release lag (ECMWF docs).",
+    "radiation_interval_note": "Open-Meteo shortwave_radiation is the preceding-hour mean ending at timestamp; prepare_dataset.py shifts radiation -1h to align with hour-beginning EIA load [t, t+1h)."
+  },
+  "source_archived_forecast_weather": {
+    "provider": "Open-Meteo Previous Runs API with explicit models=gfs_seamless (NOAA GFS Seamless)",
+    "lead_definition": "previous_day1 hourly forecast issued 1 day ahead.",
+    "radiation_interval_note": "Shifted -1h in prepare_dataset.py to match hour-beginning [t, t+1h)."
+  },
+  "years": [
+    2019,
+    2020,
+    2021,
+    2022,
+    2023,
+    2024,
+    2025
+  ],
+  "load": {
+    "source_urls": [
+      "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2019_Jan_Jun.csv",
+      "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2019_Jul_Dec.csv",
+      "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2020_Jan_Jun.csv",
+      "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2020_Jul_Dec.csv",
+      "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2021_Jan_Jun.csv",
+      "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2021_Jul_Dec.csv",
+      "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2022_Jan_Jun.csv",
+      "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2022_Jul_Dec.csv",
+      "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2023_Jan_Jun.csv",
+      "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2023_Jul_Dec.csv",
+      "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2024_Jan_Jun.csv",
+      "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2024_Jul_Dec.csv",
+      "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2025_Jan_Jun.csv",
+      "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2025_Jul_Dec.csv",
+      "https://www.eia.gov/electricity/gridmonitor/sixMonthFiles/EIA930_BALANCE_2026_Jan_Jun.csv"
+    ],
+    "publication_lag_note": "EIA-930 hourly load is typically published ~1 hour after hour-end and may undergo subsequent revisions (https://www.eia.gov/electricity/930-content/about.html).",
+    "grids": {
+      "ERCO": {
+        "file": "eia930_erco_load_raw.csv",
+        "rows_written": 61368,
+        "sha256": "04ab68c2746cf8351f0a262cd2804e34d9224f2e942eccaf4af8187500d7dee4",
+        "size_bytes": 3835123
+      },
+      "ISNE": {
+        "file": "eia930_isne_load_raw.csv",
+        "rows_written": 61368,
+        "sha256": "00d293314d371954ce4d5da9b83fffcd6578d2e3b8a46985c60bb795774fddf9",
+        "size_bytes": 3811347
+      }
+    }
+  },
+  "era5_weather": {
+    "ISNE": {
+      "file": "era5_pure_isne_weather_raw.csv",
+      "model": "era5",
+      "sha256": "a0100e6fec49d2734798a7919178311b4df4c166f026301a6b96468ac4e0a652",
+      "size_bytes": 2797511
+    },
+    "ERCO": {
+      "file": "era5_pure_erco_weather_raw.csv",
+      "model": "era5",
+      "sha256": "0695e1c0010c2653bced32798113a84b4fd1e0576bbbf08f56d56cdd0e52e8a7",
+      "size_bytes": 2427292
+    }
+  },
+  "archived_forecast_weather": {
+    "ISNE": {
+      "file": "fcst_gfs_isne_weather_raw.csv",
+      "model": "gfs_seamless",
+      "hubs": [
+        {
+          "name": "Boston_MA",
+          "lat": 42.3601,
+          "lon": -71.0589,
+          "weight": 0.65
+        },
+        {
+          "name": "Hartford_CT",
+          "lat": 41.7658,
+          "lon": -72.6734,
+          "weight": 0.35
+        }
+      ],
+      "request_urls": [
+        "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=42.3601&longitude=-71.0589&start_date=2022-01-01&end_date=2026-01-02&hourly=temperature_2m_previous_day1%2Crelative_humidity_2m_previous_day1%2Cshortwave_radiation_previous_day1%2Ctemperature_2m_previous_day2%2Crelative_humidity_2m_previous_day2%2Cshortwave_radiation_previous_day2&models=gfs_seamless&timezone=UTC",
+        "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=41.7658&longitude=-72.6734&start_date=2022-01-01&end_date=2026-01-02&hourly=temperature_2m_previous_day1%2Crelative_humidity_2m_previous_day1%2Cshortwave_radiation_previous_day1%2Ctemperature_2m_previous_day2%2Crelative_humidity_2m_previous_day2%2Cshortwave_radiation_previous_day2&models=gfs_seamless&timezone=UTC"
+      ],
+      "rows_written": 35112,
+      "non_null_pct": 98.6,
+      "sha256": "f956607278c570734f2e5776ed251222299454dd0cb067e67fa46341b8699613",
+      "size_bytes": 1999064
+    },
+    "ERCO": {
+      "file": "fcst_gfs_erco_weather_raw.csv",
+      "model": "gfs_seamless",
+      "hubs": [
+        {
+          "name": "Dallas_FortWorth_TX",
+          "lat": 32.7767,
+          "lon": -96.797,
+          "weight": 0.5
+        },
+        {
+          "name": "Houston_TX",
+          "lat": 29.7604,
+          "lon": -95.3698,
+          "weight": 0.5
+        }
+      ],
+      "request_urls": [
+        "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=32.7767&longitude=-96.797&start_date=2022-01-01&end_date=2026-01-02&hourly=temperature_2m_previous_day1%2Crelative_humidity_2m_previous_day1%2Cshortwave_radiation_previous_day1%2Ctemperature_2m_previous_day2%2Crelative_humidity_2m_previous_day2%2Cshortwave_radiation_previous_day2&models=gfs_seamless&timezone=UTC",
+        "https://previous-runs-api.open-meteo.com/v1/forecast?latitude=29.7604&longitude=-95.3698&start_date=2022-01-01&end_date=2026-01-02&hourly=temperature_2m_previous_day1%2Crelative_humidity_2m_previous_day1%2Cshortwave_radiation_previous_day1%2Ctemperature_2m_previous_day2%2Crelative_humidity_2m_previous_day2%2Cshortwave_radiation_previous_day2&models=gfs_seamless&timezone=UTC"
+      ],
+      "rows_written": 35112,
+      "non_null_pct": 98.6,
+      "sha256": "30c8fb27547851fe199bc114d4bf14fe00037cdffeadc804efa2bd04b4d60c30",
+      "size_bytes": 1709877
+    }
+  }
+}

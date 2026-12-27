@@ -1,0 +1,17 @@
+evidence_tier,sample_group,grid,window,n_complete24_days,contrast_label,sign_definition,delta_mse_total,delta_mse_level,delta_mse_shape,level_share_pct,shape_share_pct
+post_2025_unlock_exploratory_and_decision_deepening,w3_internal_complete24,ERCO,W3,332,Raw_Ridge_to_med28d,gain_ref_minus_cand,2741428.44,2580295.53,161132.91,94.12,5.88
+post_2025_unlock_exploratory_and_decision_deepening,w3_internal_complete24,ERCO,W3,332,Raw_Ridge_to_S2,gain_ref_minus_cand,3298670.95,3098064.48,200606.47,93.92,6.08
+post_2025_unlock_exploratory_and_decision_deepening,w3_internal_complete24,ERCO,W3,332,med28d_to_S2,gain_ref_minus_cand,557242.51,517768.95,39473.56,92.92,7.08
+post_2025_unlock_exploratory_and_decision_deepening,w3_internal_complete24,ERCO,W3,332,Matched_raw_Ridge_minus_SARIMAX,gap_ridge_minus_sarimax,4516693.34,4594863.81,-78170.47,101.73,-1.73
+post_2025_unlock_exploratory_and_decision_deepening,w3_internal_complete24,ERCO,W3,332,Matched_S2_Ridge_minus_SARIMAX,gap_ridge_minus_sarimax,1135513.34,1514618.49,-379105.16,133.39,-33.39
+post_2025_unlock_exploratory_and_decision_deepening,w3_common_complete24_with_eia930,ERCO,W3,331,Reality_gap_Ridge_S2_minus_EIA930_BA,gap_model_minus_eia930,3975604.33,3314903.66,660700.67,83.38,16.62
+post_2025_unlock_exploratory_and_decision_deepening,w3_common_complete24_with_eia930,ERCO,W3,331,Reality_gap_SARIMAX_S2_minus_EIA930_BA,gap_model_minus_eia930,2896582.92,1839230.02,1057352.91,63.5,36.5
+dev_period_2024_directional_check,dev_2024_mardec_complete24,ERCO,2024_MarDec,303,Raw_Ridge_to_S2,gain_ref_minus_cand,2449869.36,2369565.85,80303.51,96.72,3.28
+post_2025_unlock_exploratory_and_decision_deepening,w3_internal_complete24,ISNE,W3,332,Raw_Ridge_to_med28d,gain_ref_minus_cand,-18325.22,-20095.53,1770.32,109.66,-9.66
+post_2025_unlock_exploratory_and_decision_deepening,w3_internal_complete24,ISNE,W3,332,Raw_Ridge_to_S2,gain_ref_minus_cand,-42976.89,-19745.79,-23231.11,45.95,54.05
+post_2025_unlock_exploratory_and_decision_deepening,w3_internal_complete24,ISNE,W3,332,med28d_to_S2,gain_ref_minus_cand,-24651.68,349.75,-25001.42,-1.42,101.42
+post_2025_unlock_exploratory_and_decision_deepening,w3_internal_complete24,ISNE,W3,332,Matched_raw_Ridge_minus_SARIMAX,gap_ridge_minus_sarimax,-340785.15,-248160.75,-92624.4,72.82,27.18
+post_2025_unlock_exploratory_and_decision_deepening,w3_internal_complete24,ISNE,W3,332,Matched_S2_Ridge_minus_SARIMAX,gap_ridge_minus_sarimax,-374664.81,-236250.69,-138414.13,63.06,36.94
+post_2025_unlock_exploratory_and_decision_deepening,w3_common_complete24_with_eia930,ISNE,W3,332,Reality_gap_Ridge_S2_minus_EIA930_BA,gap_model_minus_eia930,976620.16,522944.97,453675.19,53.55,46.45
+post_2025_unlock_exploratory_and_decision_deepening,w3_common_complete24_with_eia930,ISNE,W3,332,Reality_gap_SARIMAX_S2_minus_EIA930_BA,gap_model_minus_eia930,1351284.98,759195.65,592089.32,56.18,43.82
+dev_period_2024_directional_check,dev_2024_mardec_complete24,ISNE,2024_MarDec,303,Raw_Ridge_to_S2,gain_ref_minus_cand,9574.1,1551.19,8022.92,16.2,83.8

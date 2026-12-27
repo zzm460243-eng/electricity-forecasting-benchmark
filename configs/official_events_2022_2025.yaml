@@ -1,0 +1,124 @@
+# Independent Ex-Ante / Ex-Post Multi-Label Event Registry (2022–2025)
+# Strictly compiled from independent external public records (US Federal Calendar, NASA/USNO Astronomical
+# Almanac, ISO-NE, ERCOT, FERC, EIA, NOAA). Zero model residuals were used to label events, and ZERO
+# 2025 load values or 2025 forecast errors were inspected.
+#
+# Multi-label design: a single date may carry multiple overlapping tags (e.g., 2024-06-19 is both
+# `predictable_holiday` [Juneteenth] and `extreme_weather_heatwave`).
+# Strict epistemic separation:
+#   - `known_ex_ante_at_dispatch`: deterministically known by D-1 10:00 local dispatch (calendar holidays,
+#     astronomical solar eclipse, GFS forecast extreme temperatures, official storm/heat advisories).
+#   - `known_ex_post_only`: magnitude/occurrence only observed after target hours (realized storm outage
+#     customer counts, unannounced price-response curtailment MW, realized telemetry gaps).
+
+taxonomy_definitions:
+  routine_operations:
+    description: "Normal weekdays and weekends carrying none of the special-event labels below."
+    knowledge_timing: "known_ex_ante_at_dispatch"
+  predictable_special_events:
+    description: "Deterministically foreseeable calendar/astronomical events (US Federal holidays, holiday bridge days, April 8 2024 total solar eclipse)."
+    knowledge_timing: "known_ex_ante_at_dispatch"
+  extreme_weather_and_demand_response:
+    description: "Official extreme-weather operations, ISO conservation appeals / EEA / demand-response activations, or ex-ante GFS forecast temperature tails (<= p05 or >= p95 of 2022–2023 training GFS daily mean/max/min)."
+    knowledge_timing: "mixed (forecast extreme weather & scheduled advisories known ex-ante; realized price-response curtailment MW known ex-post)"
+  sudden_supply_and_outage_shocks:
+    description: "Major storm-induced distribution/transmission outages or telemetry outages where metered grid load drops due to forced loss of service rather than reduced underlying consumer need."
+    knowledge_timing: "mixed (hurricane/storm track warnings known ex-ante; realized outage customer count and MW loss known ex-post)"
+
+official_events:
+  # --- 2022–2023 Development Training & Tuning Period ---
+  - event_id: "ISNE_2022_ELLIOTT"
+    grid: "ISNE"
+    start_date: "2022-12-23"
+    end_date: "2022-12-24"
+    split_membership: "dev_train"
+    labels: ["extreme_weather_and_demand_response", "sudden_supply_and_outage_shocks", "predictable_special_events"]
+    known_ex_ante_components: ["Christmas holiday-eve bridge", "forecast arctic blast & winter storm warnings"]
+    known_ex_post_components: ["~200k customer outages & generation capacity deficiency"]
+    source: "ISO-NE 2022 Annual Markets Report (June 2023), p. 122"
+
+  - event_id: "ERCO_2023_EEA2_CONSERVATION"
+    grid: "ERCO"
+    start_date: "2023-09-06"
+    end_date: "2023-09-06"
+    split_membership: "sub_tune_not_independent_eval"
+    labels: ["extreme_weather_and_demand_response"]
+    known_ex_ante_components: ["late-summer extreme heat forecast"]
+    known_ex_post_components: ["real-time EEA Level 2 declaration & evening voluntary conservation appeal"]
+    note: "Falls inside Station 2/3 sub_tune hyperparameter selection window (2023-07..12); treated strictly as a development diagnostic case, NOT independent validation."
+    source: "ERCOT News Release (2023-09-06): ERCOT Has Initiated EEA Level 2"
+
+  # --- 2024 Development Evaluation Period ---
+  - event_id: "ERCO_2024_WINTER_STORM_HEATHER"
+    grid: "ERCO"
+    start_date: "2024-01-15"
+    end_date: "2024-01-17"
+    split_membership: "pre_dev_eval_gfs_archive_gap"
+    labels: ["extreme_weather_and_demand_response", "predictable_special_events"]
+    known_ex_ante_components: ["MLK Jr. Day holiday (2024-01-15)", "forecast arctic freeze"]
+    known_ex_post_components: ["ERCOT estimated ~7,000 MW peak price-responsive curtailment on 2024-01-16 (external mechanism evidence)"]
+    note: "Open-Meteo GFS archive has an upstream gap 2023-12-30..2024-01-20; audited separately via EIA-930 official forecast + ERA5 cold-weather counterfactual."
+    source: "ERCOT Monthly Outlook for Resource Adequacy (MORA), Aug 2025, p. 23"
+
+  - event_id: "ISNE_2024_TOTAL_SOLAR_ECLIPSE"
+    grid: "ISNE"
+    start_date: "2024-04-08"
+    end_date: "2024-04-08"
+    split_membership: "dev_eval_2024"
+    labels: ["predictable_special_events"]
+    known_ex_ante_components: ["exact astronomical timing & path of partial/total solar eclipse across New England (14:15–16:40 EDT), publicly briefed by ISO-NE on 2024-03-07"]
+    known_ex_post_components: ["realized cloud cover modulation of BTM PV ramp"]
+    source: "ISO-NE Newswire (2024-03-07) & ISO-NE CLG Demand Response Presentation (2024-06-04), p. 8"
+
+  - event_id: "ISNE_2024_JUNE_HEATWAVE_JUNETEENTH"
+    grid: "ISNE"
+    start_date: "2024-06-18"
+    end_date: "2024-06-20"
+    split_membership: "dev_eval_2024"
+    labels: ["extreme_weather_and_demand_response", "predictable_special_events"]
+    known_ex_ante_components: ["Juneteenth Federal Holiday (2024-06-19)", "multi-day early-summer heatwave forecast"]
+    known_ex_post_components: ["realized heatwave humidity/thermal buildup and partial-observance holiday commercial load"]
+    source: "ISO-NE Newswire (2024-06-21): ISO-NE Outlines System Operations During Upcoming Hot Weather"
+
+  - event_id: "ERCO_2024_HURRICANE_BERYL"
+    grid: "ERCO"
+    start_date: "2024-07-08"
+    end_date: "2024-07-09"
+    split_membership: "dev_eval_2024"
+    labels: ["sudden_supply_and_outage_shocks"]
+    known_ex_ante_components: ["NHC Hurricane Beryl Texas Gulf Coast landfall forecast track & tropical storm warnings on 2024-07-07"]
+    known_ex_post_components: ["~2.6M customer distribution outages centered in Houston/Coast zone and multi-day restoration trajectory"]
+    source: "ERCOT System Operations Update (2024-08-12), p. 6; EIA Today in Energy #66744"
+
+  - event_id: "ERCO_2024_AUG_PEAK_HEAT"
+    grid: "ERCO"
+    start_date: "2024-08-19"
+    end_date: "2024-08-21"
+    split_membership: "dev_eval_2024"
+    labels: ["extreme_weather_and_demand_response"]
+    known_ex_ante_components: ["forecast extreme late-August heat dome (2024 annual peak load on 2024-08-20)"]
+    known_ex_post_components: ["realized peak demand level & thermal load saturation"]
+    source: "ERCOT 2024 Operational Records (annual peak 2024-08-20)"
+
+  # --- 2025 Pre-Registered External Official Events (2025 Load & Forecast Errors 100% SEALED) ---
+  - event_id: "ERCO_2025_FEB_WINTER_PRICE_RESPONSE"
+    grid: "ERCO"
+    start_date: "2025-02-19"
+    end_date: "2025-02-21"
+    split_membership: "pre_registered_2025_sealed"
+    labels: ["extreme_weather_and_demand_response"]
+    known_ex_ante_components: ["forecast February 2025 arctic cold front in Texas"]
+    known_ex_post_components: ["ERCOT reported ~5,000 MW peak industrial/large-load price-responsive curtailment"]
+    note: "Pre-registered strictly from external ERCOT MORA Aug 2025 report prior to unlocking 2025 load errors."
+    source: "ERCOT Monthly Outlook for Resource Adequacy (MORA), Aug 2025, p. 23"
+
+  - event_id: "ISNE_2025_JUNE_HEATWAVE_DR"
+    grid: "ISNE"
+    start_date: "2025-06-23"
+    end_date: "2025-06-25"
+    split_membership: "pre_registered_2025_sealed"
+    labels: ["extreme_weather_and_demand_response"]
+    known_ex_ante_components: ["forecast late-June New England heatwave"]
+    known_ex_post_components: ["ISO-NE capacity deficiency / demand-response dispatch on 2025-06-24"]
+    note: "Pre-registered strictly from external ISO-NE 2025 Summer Quarterly Markets Report prior to unlocking 2025 load errors."
+    source: "ISO-NE 2025 Summer Quarterly Markets Report, p. 21"

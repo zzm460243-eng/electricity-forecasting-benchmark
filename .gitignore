@@ -1,0 +1,31 @@
+# Python caches & build artifacts
+__pycache__/
+*.py[cod]
+*$py.class
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual environments
+.venv/
+.venv-verify/
+venv/
+env/
+
+# Bulk raw & processed datasets (archived separately; see docs/DATA_AND_ARCHIVE.md)
+data/raw/*.csv
+data/processed/*.csv
+!data/raw/manifest.json
+!data/processed/quality_report.json
+
+# Synthetic rehearsal artifacts (retained in original research archive only)
+results/station4/rehearsal_synthetic/
+results/station4/dry_run_rehearsal_status.json
+
+# OS / IDE files
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
+*.log

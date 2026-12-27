@@ -1,0 +1,210 @@
+{
+  "ISNE": {
+    "grid_name": "ISO New England",
+    "timezone": "America/New_York",
+    "full_hourly_2019_2025": {
+      "n_rows": 61368,
+      "start": "2019-01-01T05:00:00Z",
+      "end": "2026-01-01T04:00:00Z",
+      "missing_counts": {
+        "load_mw": 2,
+        "temperature_c": 0,
+        "relative_humidity_pct": 0,
+        "radiation_total": 0,
+        "fcst_temp_d1_c": 26791,
+        "fcst_temp_d2_c": 26815
+      },
+      "missing_pct": {
+        "load_mw": 0.0033,
+        "temperature_c": 0.0,
+        "relative_humidity_pct": 0.0,
+        "radiation_total": 0.0,
+        "fcst_temp_d1_c": 43.6563,
+        "fcst_temp_d2_c": 43.6954
+      },
+      "load_mw_summary": {
+        "mean": 13193.09,
+        "std": 2543.28,
+        "min": 6032.0,
+        "p50": 12869.0,
+        "p95": 17738.0,
+        "max": 25898.0
+      }
+    },
+    "main_hourly_2021_2025": {
+      "n_rows": 43824,
+      "start": "2021-01-01T05:00:00Z",
+      "end": "2026-01-01T04:00:00Z",
+      "missing_counts": {
+        "load_mw": 2,
+        "temperature_c": 0,
+        "relative_humidity_pct": 0,
+        "radiation_total": 0,
+        "fcst_temp_d1_c": 9247,
+        "fcst_temp_d2_c": 9271
+      },
+      "missing_pct": {
+        "load_mw": 0.0046,
+        "temperature_c": 0.0,
+        "relative_humidity_pct": 0.0,
+        "radiation_total": 0.0,
+        "fcst_temp_d1_c": 21.1003,
+        "fcst_temp_d2_c": 21.1551
+      },
+      "load_mw_summary": {
+        "mean": 13137.62,
+        "std": 2551.58,
+        "min": 6032.0,
+        "p50": 12810.0,
+        "p95": 17622.95,
+        "max": 25898.0
+      }
+    },
+    "main_daily_2021_2025": {
+      "n_rows": 1826,
+      "start": "2021-01-01",
+      "end": "2025-12-31",
+      "missing_counts": {
+        "load_mw": 2,
+        "temperature_c": 0,
+        "relative_humidity_pct": 0,
+        "radiation_total": 0,
+        "fcst_temp_d1_c": 384,
+        "fcst_temp_d2_c": 385
+      },
+      "missing_pct": {
+        "load_mw": 0.1095,
+        "temperature_c": 0.0,
+        "relative_humidity_pct": 0.0,
+        "radiation_total": 0.0,
+        "fcst_temp_d1_c": 21.0296,
+        "fcst_temp_d2_c": 21.0843
+      },
+      "load_mw_summary": {
+        "mean": 13134.42,
+        "std": 2025.46,
+        "min": 8893.42,
+        "p50": 12821.71,
+        "p95": 16868.14,
+        "max": 20953.29
+      }
+    },
+    "domain_diagnostics": {
+      "static_physical_bounds_mw": [
+        5000.0,
+        35000.0
+      ],
+      "telemetry_glitches_masked": 0,
+      "insample_daily_r2_linear_T": 0.0059,
+      "insample_daily_r2_quadratic_T_T2": 0.6734,
+      "insample_daily_r2_fixed_HDD_CDD": 0.5924,
+      "gfs_prev_d1_d2_2025_coverage_pct": 100.0,
+      "gfs_prev_day1_vs_era5_2025_temp_mae_c": 1.45,
+      "gfs_prev_day2_vs_era5_2025_temp_mae_c": 1.232
+    }
+  },
+  "ERCO": {
+    "grid_name": "ERCOT (Texas)",
+    "timezone": "America/Chicago",
+    "full_hourly_2019_2025": {
+      "n_rows": 61368,
+      "start": "2019-01-01T06:00:00Z",
+      "end": "2026-01-01T05:00:00Z",
+      "missing_counts": {
+        "load_mw": 48,
+        "temperature_c": 0,
+        "relative_humidity_pct": 0,
+        "radiation_total": 0,
+        "fcst_temp_d1_c": 26790,
+        "fcst_temp_d2_c": 26814
+      },
+      "missing_pct": {
+        "load_mw": 0.0782,
+        "temperature_c": 0.0,
+        "relative_humidity_pct": 0.0,
+        "radiation_total": 0.0,
+        "fcst_temp_d1_c": 43.6547,
+        "fcst_temp_d2_c": 43.6938
+      },
+      "load_mw_summary": {
+        "mean": 48658.33,
+        "std": 11163.58,
+        "min": 27449.0,
+        "p50": 46284.5,
+        "p95": 71123.05,
+        "max": 85544.0
+      }
+    },
+    "main_hourly_2021_2025": {
+      "n_rows": 43824,
+      "start": "2021-01-01T06:00:00Z",
+      "end": "2026-01-01T05:00:00Z",
+      "missing_counts": {
+        "load_mw": 48,
+        "temperature_c": 0,
+        "relative_humidity_pct": 0,
+        "radiation_total": 0,
+        "fcst_temp_d1_c": 9246,
+        "fcst_temp_d2_c": 9270
+      },
+      "missing_pct": {
+        "load_mw": 0.1095,
+        "temperature_c": 0.0,
+        "relative_humidity_pct": 0.0,
+        "radiation_total": 0.0,
+        "fcst_temp_d1_c": 21.098,
+        "fcst_temp_d2_c": 21.1528
+      },
+      "load_mw_summary": {
+        "mean": 50690.81,
+        "std": 11124.58,
+        "min": 27719.0,
+        "p50": 48196.0,
+        "p95": 73257.25,
+        "max": 85544.0
+      }
+    },
+    "main_daily_2021_2025": {
+      "n_rows": 1826,
+      "start": "2021-01-01",
+      "end": "2025-12-31",
+      "missing_counts": {
+        "load_mw": 2,
+        "temperature_c": 0,
+        "relative_humidity_pct": 0,
+        "radiation_total": 0,
+        "fcst_temp_d1_c": 384,
+        "fcst_temp_d2_c": 385
+      },
+      "missing_pct": {
+        "load_mw": 0.1095,
+        "temperature_c": 0.0,
+        "relative_humidity_pct": 0.0,
+        "radiation_total": 0.0,
+        "fcst_temp_d1_c": 21.0296,
+        "fcst_temp_d2_c": 21.0843
+      },
+      "load_mw_summary": {
+        "mean": 50690.58,
+        "std": 8897.11,
+        "min": 33827.33,
+        "p50": 48907.4,
+        "p95": 66946.05,
+        "max": 72491.58
+      }
+    },
+    "domain_diagnostics": {
+      "static_physical_bounds_mw": [
+        15000.0,
+        105000.0
+      ],
+      "telemetry_glitches_masked": 0,
+      "insample_daily_r2_linear_T": 0.3139,
+      "insample_daily_r2_quadratic_T_T2": 0.7655,
+      "insample_daily_r2_fixed_HDD_CDD": 0.7485,
+      "gfs_prev_d1_d2_2025_coverage_pct": 100.0,
+      "gfs_prev_day1_vs_era5_2025_temp_mae_c": 1.09,
+      "gfs_prev_day2_vs_era5_2025_temp_mae_c": 2.097
+    }
+  }
+}

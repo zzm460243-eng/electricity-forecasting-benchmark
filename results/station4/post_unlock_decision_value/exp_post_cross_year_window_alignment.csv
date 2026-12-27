@@ -1,0 +1,5 @@
+evidence_tier,grid,period,n_days,n_valid_hours,similarday_hourly_mae_mw,ridge_hourly_mae_mw,delta_daily_mae_sd_minus_ridge_mw,ci95_low_mw,ci95_high_mw,hln_dm_p_unadjusted
+post_2025_unlock_exploratory_and_decision_deepening,ISNE,2024_MarDec_304d,304,7296,614.2,702.05,-87.85,-141.37,-41.46,0.0009
+post_2025_unlock_exploratory_and_decision_deepening,ISNE,2025_FullYear_W1_363d,363,8710,702.96,725.78,-22.88,-73.48,23.11,0.3703
+post_2025_unlock_exploratory_and_decision_deepening,ISNE,2025_JanFeb_59d,59,1415,728.55,591.45,136.83,66.9,252.22,0.0063
+post_2025_unlock_exploratory_and_decision_deepening,ISNE,2025_MarDec_304d,304,7295,697.99,751.83,-53.88,-114.08,-10.87,0.0434

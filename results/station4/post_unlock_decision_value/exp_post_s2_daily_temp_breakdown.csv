@@ -1,0 +1,5 @@
+evidence_tier,daily_mean_gfs_temp_bin,n_valid_days,mean_mae_med28d_mw,mean_mae_s2_mw,mean_s2_gain_over_med28d_mw,cum_net_gain_mw_days,share_of_cum_net_gain_pct
+post_2025_unlock_exploratory_and_decision_deepening,<18C,73,2859.48,2637.38,222.1,16213.24,41.8
+post_2025_unlock_exploratory_and_decision_deepening,18-25C,98,1729.05,1556.87,172.18,16873.91,43.5
+post_2025_unlock_exploratory_and_decision_deepening,25-32C,150,1856.96,1817.21,39.75,5962.76,15.37
+post_2025_unlock_exploratory_and_decision_deepening,>=32C,11,1416.97,1440.42,-23.45,-257.94,-0.66

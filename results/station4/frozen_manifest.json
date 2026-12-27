@@ -1,0 +1,99 @@
+{
+  "manifest_version": "station4_frozen_v4_pre_unlock_final",
+  "sha256_digests": {
+    "benchmark_config_yaml_sha256": "c3eba7e5e8a5ca7bfb03b35f79e724f4b254ac666d4e6bedd4f9514a95cf3799",
+    "official_events_yaml_sha256": "3131e01439041e47d9c2f6008441aee55c5eec799c17e144268ce8c11e947556",
+    "station3_comparison_csv_sha256": "b6dc93dc92c70d1564045d77f716b29520b73fc8ce91f27deab82f364aa8728d",
+    "frozen_station4_spec_sha256": "eb9053224fecec6c7e9b85ed735371475a7cc0d2adc2dddc7129efc7f01d68b3",
+    "station4_code_sha256": "fdd98aa2c35959c5f469f868fa603ed47c2f4aee8d82f8391e4933dfdf1f564b",
+    "dhr_arima_code_sha256": "1d17f96d79529baaa02a64e4cc3f6ffd919f78d07247ebbbe630063d193e8159",
+    "sarimax_2024_mle_cal_isne_sha256": "7c0ee4c28fe1eba6b3479bd9538d41084ff3aa155cfbd761de5687ebaad050da",
+    "sarimax_2024_mle_cal_erco_sha256": "d9f9ed5dd7077084fb7933795e22535ebaa9d422603ae46e76a9916c426f64fd"
+  },
+  "parameter_freeze_verification": {
+    "all_hyperparams_match_station3_disk_record": true,
+    "n_checks_passed": 10,
+    "n_checks_total": 10,
+    "details": [
+      {
+        "grid": "ISNE",
+        "param": "ridge_compact_alpha",
+        "frozen_val": 0.01,
+        "station3_disk_val": 0.01,
+        "matched": true
+      },
+      {
+        "grid": "ISNE",
+        "param": "ridge_differenced_alpha",
+        "frozen_val": 0.01,
+        "station3_disk_val": 0.01,
+        "matched": true
+      },
+      {
+        "grid": "ISNE",
+        "param": "sarimax_order",
+        "frozen_val": "order=(2, 0, 1)",
+        "station3_disk_val": "order=(2, 0, 1), seasonal=(0, 0, 0, 7)",
+        "matched": true
+      },
+      {
+        "grid": "ISNE",
+        "param": "histgb_core_params",
+        "frozen_val": "loss=absolute_error, leaves=31, lr=0.03",
+        "station3_disk_val": "loss=absolute_error, leaves=31, lr=0.03",
+        "matched": true
+      },
+      {
+        "grid": "ISNE",
+        "param": "lstm_trial_idx",
+        "frozen_val": "trial #0",
+        "station3_disk_val": "3-seed ensemble of 723d full refit trial #0",
+        "matched": true
+      },
+      {
+        "grid": "ERCO",
+        "param": "ridge_compact_alpha",
+        "frozen_val": 5.337,
+        "station3_disk_val": 5.337,
+        "matched": true
+      },
+      {
+        "grid": "ERCO",
+        "param": "ridge_differenced_alpha",
+        "frozen_val": 18.74,
+        "station3_disk_val": 18.74,
+        "matched": true
+      },
+      {
+        "grid": "ERCO",
+        "param": "sarimax_order",
+        "frozen_val": "order=(1, 1, 1)",
+        "station3_disk_val": "order=(1, 1, 1), seasonal=(0, 0, 0, 7)",
+        "matched": true
+      },
+      {
+        "grid": "ERCO",
+        "param": "histgb_core_params",
+        "frozen_val": "loss=absolute_error, leaves=15, lr=0.08",
+        "station3_disk_val": "loss=absolute_error, leaves=15, lr=0.08",
+        "matched": true
+      },
+      {
+        "grid": "ERCO",
+        "param": "lstm_trial_idx",
+        "frozen_val": "trial #6",
+        "station3_disk_val": "3-seed ensemble of 723d full refit trial #6",
+        "matched": true
+      }
+    ]
+  },
+  "seal_2025_disk_audit": {
+    "seal_2025_intact": true,
+    "final_2025_dir_files": [],
+    "non_rehearsal_csv_files_scanned": 118,
+    "date_bearing_real_csv_files": 95,
+    "max_local_date_in_real_outputs": "2024-12-31",
+    "rows_ge_2025_in_real_csvs": 0,
+    "offending_files": []
+  }
+}

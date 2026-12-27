@@ -1,0 +1,6 @@
+evidence_tier,grid,window,n_peak_hours,n_peak_days,peak_threshold_mw,scheme,under_mean_mw,over_mean_mw,total_mae_mw,bias_pred_minus_actual_mw
+post_2025_unlock_exploratory_and_decision_deepening,ERCO,W3,1594,159,65390.2,Ridge_Compact (none),3297.15,256.47,3553.61,-3040.68
+post_2025_unlock_exploratory_and_decision_deepening,ERCO,W3,1594,159,65390.2,Ridge_Compact (median_28d),1553.51,743.24,2296.75,-810.27
+post_2025_unlock_exploratory_and_decision_deepening,ERCO,W3,1594,159,65390.2,Ridge_Compact (S2),1428.42,824.4,2252.82,-604.02
+post_2025_unlock_exploratory_and_decision_deepening,ERCO,W3,1594,159,65390.2,SARIMAX_DynamicReg (none),1630.37,663.75,2294.11,-966.62
+post_2025_unlock_exploratory_and_decision_deepening,ERCO,W3,1594,159,65390.2,SARIMAX_DynamicReg (S2),1262.93,929.6,2192.53,-333.33

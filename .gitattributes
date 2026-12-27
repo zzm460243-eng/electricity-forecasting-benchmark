@@ -1,0 +1,25 @@
+# Prevent Git core.autocrlf from altering bytes of V4-frozen assets or persisted CSV/manifest files.
+# Exact byte preservation is required so V4 SHA-256 digests remain identical across Windows, macOS, and Linux.
+
+# V4 pre-frozen assets (exact bytes preserved; mix of LF configs/code and CRLF CSVs)
+configs/benchmark_config.yaml -text
+configs/official_events_2022_2025.yaml -text
+src/experiments/station4_final_2025.py -text
+src/models/dhr_arima.py -text
+results/station3/rq2_model_comparison_2024.csv -text
+results/station3/hourly_predictions/*.csv -text
+results/station4/frozen_manifest.json -text
+
+# Preserve all persisted result CSVs and JSON metadata verbatim
+results/**/*.csv -text
+results/**/*.json -text
+
+# Binary figure assets
+*.png binary
+*.pdf binary
+
+# Editable documentation, scripts, and non-frozen source files default to LF
+*.md text eol=lf
+*.py text eol=lf
+*.toml text eol=lf
+*.txt text eol=lf

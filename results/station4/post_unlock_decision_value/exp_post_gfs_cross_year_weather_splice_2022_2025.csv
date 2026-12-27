@@ -1,0 +1,17 @@
+evidence_tier,grid,date_scope,year,n_complete24_days,dt_05_to_06_mae_vs_era5_c,dt_23h_mae_vs_era5_c,d1_00_05_bias_vs_era5_c,d1_00_05_mae_vs_era5_c,d2_00_05_bias_vs_era5_c,d2_00_05_mae_vs_era5_c,d2_06_23_bias_vs_era5_c,d2_06_23_mae_vs_era5_c,bias_h05_d1_vs_era5_c,bias_h06_d2_vs_era5_c
+post_2025_unlock_exploratory_and_decision_deepening,ERCO,all_valid_complete24_days,2022,363,0.486,0.513,1.754,2.052,1.922,2.24,1.174,1.797,2.291,2.208
+post_2025_unlock_exploratory_and_decision_deepening,ERCO,all_valid_complete24_days,2023,360,0.526,0.509,1.612,1.9,1.826,2.075,1.231,1.704,2.012,2.01
+post_2025_unlock_exploratory_and_decision_deepening,ERCO,all_valid_complete24_days,2024,344,2.356,0.543,-0.322,0.837,2.071,2.31,1.381,1.77,-0.205,2.058
+post_2025_unlock_exploratory_and_decision_deepening,ERCO,all_valid_complete24_days,2025,363,2.424,0.585,-0.536,0.957,2.136,2.31,1.706,2.03,-0.109,2.265
+post_2025_unlock_exploratory_and_decision_deepening,ERCO,common_mm_dd_2022_2025,2022,334,0.478,0.512,1.698,1.998,1.872,2.187,1.171,1.795,2.223,2.15
+post_2025_unlock_exploratory_and_decision_deepening,ERCO,common_mm_dd_2022_2025,2023,334,0.539,0.512,1.557,1.848,1.769,2.027,1.258,1.718,1.961,1.961
+post_2025_unlock_exploratory_and_decision_deepening,ERCO,common_mm_dd_2022_2025,2024,334,2.346,0.543,-0.303,0.825,2.065,2.309,1.396,1.777,-0.182,2.069
+post_2025_unlock_exploratory_and_decision_deepening,ERCO,common_mm_dd_2022_2025,2025,334,2.36,0.583,-0.513,0.951,2.105,2.283,1.757,2.053,-0.075,2.232
+post_2025_unlock_exploratory_and_decision_deepening,ISNE,all_valid_complete24_days,2022,363,0.748,0.456,-0.18,1.15,-0.252,1.246,-0.612,1.354,0.067,-0.201
+post_2025_unlock_exploratory_and_decision_deepening,ISNE,all_valid_complete24_days,2023,360,0.748,0.43,-0.029,1.041,-0.034,1.153,-0.462,1.27,0.189,0.012
+post_2025_unlock_exploratory_and_decision_deepening,ISNE,all_valid_complete24_days,2024,344,1.798,0.516,-0.865,1.148,0.248,1.271,-0.427,1.315,-0.911,0.131
+post_2025_unlock_exploratory_and_decision_deepening,ISNE,all_valid_complete24_days,2025,363,1.719,0.483,-1.1,1.381,-0.078,1.118,-0.411,1.269,-1.055,-0.008
+post_2025_unlock_exploratory_and_decision_deepening,ISNE,common_mm_dd_2022_2025,2022,334,0.747,0.457,-0.236,1.129,-0.322,1.22,-0.667,1.344,0.017,-0.287
+post_2025_unlock_exploratory_and_decision_deepening,ISNE,common_mm_dd_2022_2025,2023,334,0.746,0.435,-0.076,1.05,-0.096,1.15,-0.513,1.283,0.143,-0.077
+post_2025_unlock_exploratory_and_decision_deepening,ISNE,common_mm_dd_2022_2025,2024,334,1.791,0.518,-0.836,1.125,0.262,1.274,-0.432,1.322,-0.887,0.129
+post_2025_unlock_exploratory_and_decision_deepening,ISNE,common_mm_dd_2022_2025,2025,334,1.693,0.489,-1.067,1.37,-0.101,1.119,-0.417,1.289,-1.033,-0.05

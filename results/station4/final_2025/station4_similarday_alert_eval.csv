@@ -1,0 +1,4 @@
+grid,group,frozen_p95_threshold_c,n_days,mean_dist_c,similarday_mae_mw,ridge_mae_mw,sd_minus_ridge_mw
+ISNE,All_W1_Days,3.512,363,1.799,703.02,725.9,-22.88
+ISNE,Alert_dist_gt_3.512C,3.512,9,4.535,1312.7,744.07,568.62
+ISNE,Normal_dist_le_3.512C,3.512,354,1.729,687.52,725.44,-37.92

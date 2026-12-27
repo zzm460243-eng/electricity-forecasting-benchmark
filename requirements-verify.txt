@@ -1,0 +1,8 @@
+# Lightweight verification dependencies (no PyTorch required).
+# Supports V4 SHA-256/parameter verification, P1-P8 confirmatory replay, and figure regeneration.
+numpy>=1.26
+pandas>=2.1
+scipy>=1.11
+matplotlib>=3.8
+pyyaml>=6.0
+pytest>=7.4

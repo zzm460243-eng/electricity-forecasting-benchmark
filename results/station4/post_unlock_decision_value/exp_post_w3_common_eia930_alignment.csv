@@ -1,0 +1,11 @@
+evidence_tier,grid,window,scheme,n_common_hours,n_common_days,hourly_mae_mw,bias_pred_minus_actual_mw,under_mean_mw,over_mean_mw
+post_2025_unlock_exploratory_and_decision_deepening,ERCO,W3,Ridge,7944,331,2476.94,-1709.99,2093.47,383.47
+post_2025_unlock_exploratory_and_decision_deepening,ERCO,W3,Ridge_S2,7944,331,1901.95,-21.13,961.54,940.41
+post_2025_unlock_exploratory_and_decision_deepening,ERCO,W3,SARIMAX,7944,331,1873.93,-8.68,941.31,932.62
+post_2025_unlock_exploratory_and_decision_deepening,ERCO,W3,SARIMAX_S2,7944,331,1869.43,98.16,885.64,983.79
+post_2025_unlock_exploratory_and_decision_deepening,ERCO,W3,EIA930_BA,7944,331,1331.34,636.21,347.57,983.78
+post_2025_unlock_exploratory_and_decision_deepening,ISNE,W3,Ridge,8014,334,744.53,99.34,322.6,421.94
+post_2025_unlock_exploratory_and_decision_deepening,ISNE,W3,Ridge_S2,8014,334,736.66,-87.85,412.26,324.41
+post_2025_unlock_exploratory_and_decision_deepening,ISNE,W3,SARIMAX,8014,334,824.52,16.69,403.91,420.6
+post_2025_unlock_exploratory_and_decision_deepening,ISNE,W3,SARIMAX_S2,8014,334,827.43,-102.6,465.01,362.41
+post_2025_unlock_exploratory_and_decision_deepening,ISNE,W3,EIA930_BA,8014,334,307.6,-217.47,262.53,45.06

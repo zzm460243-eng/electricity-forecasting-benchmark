@@ -1,0 +1,7 @@
+evidence_tier,grid,window,n_complete24_days,weather_input_option,temp_mae_24h_c,temp_mae_00_05_c,adj_temp_change_mae_23h_c,dt_03_to_04_c,dt_04_to_05_c,dt_05_to_06_c,dt_06_to_07_c,max_dt_transition_hour,max_dt_transition_c
+post_2025_unlock_exploratory_and_decision_deepening,ERCO,W3,332,1_current_d1_00_05_plus_d2_06_23,1.785,0.935,0.588,0.363,0.548,2.405,0.298,05->06,2.405
+post_2025_unlock_exploratory_and_decision_deepening,ERCO,W3,332,2_shift_h05_d1_00_04_plus_d2_05_23,1.859,1.232,0.603,0.363,2.995,0.307,0.298,04->05,2.995
+post_2025_unlock_exploratory_and_decision_deepening,ERCO,W3,332,3_all_day_d2_00_23,2.126,2.3,0.495,0.361,0.521,0.307,0.298,08->09,0.937
+post_2025_unlock_exploratory_and_decision_deepening,ISNE,W3,332,1_current_d1_00_05_plus_d2_06_23,1.297,1.357,0.485,0.298,0.331,1.685,0.395,05->06,1.685
+post_2025_unlock_exploratory_and_decision_deepening,ISNE,W3,332,2_shift_h05_d1_00_04_plus_d2_05_23,1.284,1.304,0.489,0.298,1.655,0.456,0.395,04->05,1.655
+post_2025_unlock_exploratory_and_decision_deepening,ISNE,W3,332,3_all_day_d2_00_23,1.232,1.096,0.427,0.327,0.31,0.456,0.395,19->20,0.629

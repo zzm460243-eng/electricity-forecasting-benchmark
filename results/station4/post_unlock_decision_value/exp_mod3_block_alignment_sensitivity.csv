@@ -1,0 +1,65 @@
+evidence_tier,grid,window,model_id,asymmetry_ratio,item,block_alignment,n_valid_days,n_block_axis_days,point_usd_per_hr,ci95_low_usd_per_hr,ci95_high_usd_per_hr,boot_p_unadjusted
+post_2025_unlock_exploratory_and_decision_deepening,ERCO,W1,Ridge_Compact,2.0,B_vs_A,valid_scheduled_days,361,361,-69243.02,-84045.7,-55868.35,0.0005
+post_2025_unlock_exploratory_and_decision_deepening,ERCO,W1,Ridge_Compact,2.0,C_vs_A,valid_scheduled_days,361,361,-78914.42,-95211.19,-63667.09,0.0005
+post_2025_unlock_exploratory_and_decision_deepening,ERCO,W1,Ridge_Compact,2.0,D_vs_A,valid_scheduled_days,361,361,-84900.7,-103617.17,-67496.05,0.0005
+post_2025_unlock_exploratory_and_decision_deepening,ERCO,W1,Ridge_Compact,2.0,E_vs_D,valid_scheduled_days,361,361,2380.33,-1340.17,6412.83,0.2424
+post_2025_unlock_exploratory_and_decision_deepening,ERCO,W1,Ridge_Compact,2.0,F_vs_D,valid_scheduled_days,361,361,-6974.38,-13271.64,-453.52,0.034
+post_2025_unlock_exploratory_and_decision_deepening,ERCO,W1,Ridge_Compact,2.0,F_vs_E,valid_scheduled_days,361,361,-9354.7,-15507.53,-3824.09,0.005
+post_2025_unlock_exploratory_and_decision_deepening,ERCO,W1,Ridge_Compact,2.0,DID_median28d_x_NV [(E-D)-(B-A)],valid_scheduled_days,361,361,71623.35,59664.21,84628.09,0.0005
+post_2025_unlock_exploratory_and_decision_deepening,ERCO,W1,Ridge_Compact,2.0,DID_S2_x_NV [(F-D)-(C-A)],valid_scheduled_days,361,361,71940.04,58222.06,86777.11,0.0005
+post_2025_unlock_exploratory_and_decision_deepening,ERCO,W1,Ridge_Compact,2.0,B_vs_A,calendar_days,361,365,-69243.02,-82806.88,-55666.52,0.0005
+post_2025_unlock_exploratory_and_decision_deepening,ERCO,W1,Ridge_Compact,2.0,C_vs_A,calendar_days,361,365,-78914.42,-94742.39,-63216.55,0.0005
+post_2025_unlock_exploratory_and_decision_deepening,ERCO,W1,Ridge_Compact,2.0,D_vs_A,calendar_days,361,365,-84900.7,-102493.5,-67071.09,0.0005
+post_2025_unlock_exploratory_and_decision_deepening,ERCO,W1,Ridge_Compact,2.0,E_vs_D,calendar_days,361,365,2380.33,-1273.26,6603.48,0.2354
+post_2025_unlock_exploratory_and_decision_deepening,ERCO,W1,Ridge_Compact,2.0,F_vs_D,calendar_days,361,365,-6974.38,-13335.13,-868.55,0.0385
+post_2025_unlock_exploratory_and_decision_deepening,ERCO,W1,Ridge_Compact,2.0,F_vs_E,calendar_days,361,365,-9354.7,-15882.05,-3928.8,0.0025
+post_2025_unlock_exploratory_and_decision_deepening,ERCO,W1,Ridge_Compact,2.0,DID_median28d_x_NV [(E-D)-(B-A)],calendar_days,361,365,71623.35,59695.51,83938.82,0.0005
+post_2025_unlock_exploratory_and_decision_deepening,ERCO,W1,Ridge_Compact,2.0,DID_S2_x_NV [(F-D)-(C-A)],calendar_days,361,365,71940.04,58180.7,85663.43,0.0005
+post_2025_unlock_exploratory_and_decision_deepening,ERCO,W3,Ridge_Compact,2.0,B_vs_A,valid_scheduled_days,332,332,-70292.07,-85973.58,-56876.06,0.0005
+post_2025_unlock_exploratory_and_decision_deepening,ERCO,W3,Ridge_Compact,2.0,C_vs_A,valid_scheduled_days,332,332,-76778.99,-93184.47,-61949.04,0.0005
+post_2025_unlock_exploratory_and_decision_deepening,ERCO,W3,Ridge_Compact,2.0,D_vs_A,valid_scheduled_days,332,332,-84571.82,-104428.86,-67291.2,0.0005
+post_2025_unlock_exploratory_and_decision_deepening,ERCO,W3,Ridge_Compact,2.0,E_vs_D,valid_scheduled_days,332,332,1756.24,-1981.4,5000.21,0.3523
+post_2025_unlock_exploratory_and_decision_deepening,ERCO,W3,Ridge_Compact,2.0,F_vs_D,valid_scheduled_days,332,332,-5013.52,-9851.26,296.3,0.062
+post_2025_unlock_exploratory_and_decision_deepening,ERCO,W3,Ridge_Compact,2.0,F_vs_E,valid_scheduled_days,332,332,-6769.75,-10742.66,-1820.43,0.003
+post_2025_unlock_exploratory_and_decision_deepening,ERCO,W3,Ridge_Compact,2.0,DID_median28d_x_NV [(E-D)-(B-A)],valid_scheduled_days,332,332,72048.31,59179.81,86130.62,0.0005
+post_2025_unlock_exploratory_and_decision_deepening,ERCO,W3,Ridge_Compact,2.0,DID_S2_x_NV [(F-D)-(C-A)],valid_scheduled_days,332,332,71765.47,57482.74,87506.69,0.0005
+post_2025_unlock_exploratory_and_decision_deepening,ERCO,W3,Ridge_Compact,2.0,B_vs_A,calendar_days,332,336,-70292.07,-86009.62,-56753.22,0.0005
+post_2025_unlock_exploratory_and_decision_deepening,ERCO,W3,Ridge_Compact,2.0,C_vs_A,calendar_days,332,336,-76778.99,-93032.92,-62035.16,0.0005
+post_2025_unlock_exploratory_and_decision_deepening,ERCO,W3,Ridge_Compact,2.0,D_vs_A,calendar_days,332,336,-84571.82,-104084.43,-66442.94,0.0005
+post_2025_unlock_exploratory_and_decision_deepening,ERCO,W3,Ridge_Compact,2.0,E_vs_D,calendar_days,332,336,1756.24,-2221.84,5105.88,0.3573
+post_2025_unlock_exploratory_and_decision_deepening,ERCO,W3,Ridge_Compact,2.0,F_vs_D,calendar_days,332,336,-5013.52,-9809.05,369.36,0.0565
+post_2025_unlock_exploratory_and_decision_deepening,ERCO,W3,Ridge_Compact,2.0,F_vs_E,calendar_days,332,336,-6769.75,-10576.23,-1750.73,0.004
+post_2025_unlock_exploratory_and_decision_deepening,ERCO,W3,Ridge_Compact,2.0,DID_median28d_x_NV [(E-D)-(B-A)],calendar_days,332,336,72048.31,59397.27,85653.0,0.0005
+post_2025_unlock_exploratory_and_decision_deepening,ERCO,W3,Ridge_Compact,2.0,DID_S2_x_NV [(F-D)-(C-A)],calendar_days,332,336,71765.47,57638.58,86978.4,0.0005
+post_2025_unlock_exploratory_and_decision_deepening,ISNE,W1,Ridge_Compact,2.0,B_vs_A,valid_scheduled_days,363,363,2283.57,434.43,4283.29,0.023
+post_2025_unlock_exploratory_and_decision_deepening,ISNE,W1,Ridge_Compact,2.0,C_vs_A,valid_scheduled_days,363,363,3194.11,1082.36,5641.49,0.009
+post_2025_unlock_exploratory_and_decision_deepening,ISNE,W1,Ridge_Compact,2.0,D_vs_A,valid_scheduled_days,363,363,-2584.43,-3698.7,-1334.59,0.0005
+post_2025_unlock_exploratory_and_decision_deepening,ISNE,W1,Ridge_Compact,2.0,E_vs_D,valid_scheduled_days,363,363,734.97,-293.34,1745.02,0.1684
+post_2025_unlock_exploratory_and_decision_deepening,ISNE,W1,Ridge_Compact,2.0,F_vs_D,valid_scheduled_days,363,363,1210.93,-202.1,2575.58,0.085
+post_2025_unlock_exploratory_and_decision_deepening,ISNE,W1,Ridge_Compact,2.0,F_vs_E,valid_scheduled_days,363,363,475.96,-264.91,1214.42,0.2254
+post_2025_unlock_exploratory_and_decision_deepening,ISNE,W1,Ridge_Compact,2.0,DID_median28d_x_NV [(E-D)-(B-A)],valid_scheduled_days,363,363,-1548.6,-3278.79,182.87,0.073
+post_2025_unlock_exploratory_and_decision_deepening,ISNE,W1,Ridge_Compact,2.0,DID_S2_x_NV [(F-D)-(C-A)],valid_scheduled_days,363,363,-1983.17,-3750.54,-365.43,0.0255
+post_2025_unlock_exploratory_and_decision_deepening,ISNE,W1,Ridge_Compact,2.0,B_vs_A,calendar_days,363,365,2283.57,506.64,4381.53,0.0255
+post_2025_unlock_exploratory_and_decision_deepening,ISNE,W1,Ridge_Compact,2.0,C_vs_A,calendar_days,363,365,3194.11,1075.94,5688.76,0.0115
+post_2025_unlock_exploratory_and_decision_deepening,ISNE,W1,Ridge_Compact,2.0,D_vs_A,calendar_days,363,365,-2584.43,-3701.86,-1381.67,0.0005
+post_2025_unlock_exploratory_and_decision_deepening,ISNE,W1,Ridge_Compact,2.0,E_vs_D,calendar_days,363,365,734.97,-298.84,1738.58,0.1684
+post_2025_unlock_exploratory_and_decision_deepening,ISNE,W1,Ridge_Compact,2.0,F_vs_D,calendar_days,363,365,1210.93,-142.61,2597.46,0.081
+post_2025_unlock_exploratory_and_decision_deepening,ISNE,W1,Ridge_Compact,2.0,F_vs_E,calendar_days,363,365,475.96,-250.2,1218.74,0.2229
+post_2025_unlock_exploratory_and_decision_deepening,ISNE,W1,Ridge_Compact,2.0,DID_median28d_x_NV [(E-D)-(B-A)],calendar_days,363,365,-1548.6,-3334.2,80.11,0.087
+post_2025_unlock_exploratory_and_decision_deepening,ISNE,W1,Ridge_Compact,2.0,DID_S2_x_NV [(F-D)-(C-A)],calendar_days,363,365,-1983.17,-3884.71,-343.11,0.0315
+post_2025_unlock_exploratory_and_decision_deepening,ISNE,W3,Ridge_Compact,2.0,B_vs_A,valid_scheduled_days,334,334,2817.45,831.93,4923.83,0.0075
+post_2025_unlock_exploratory_and_decision_deepening,ISNE,W3,Ridge_Compact,2.0,C_vs_A,valid_scheduled_days,334,334,3680.6,1344.74,6258.85,0.004
+post_2025_unlock_exploratory_and_decision_deepening,ISNE,W3,Ridge_Compact,2.0,D_vs_A,valid_scheduled_days,334,334,-2302.57,-3526.86,-988.86,0.001
+post_2025_unlock_exploratory_and_decision_deepening,ISNE,W3,Ridge_Compact,2.0,E_vs_D,valid_scheduled_days,334,334,403.94,-663.43,1378.64,0.4398
+post_2025_unlock_exploratory_and_decision_deepening,ISNE,W3,Ridge_Compact,2.0,F_vs_D,valid_scheduled_days,334,334,839.54,-636.24,2177.61,0.2289
+post_2025_unlock_exploratory_and_decision_deepening,ISNE,W3,Ridge_Compact,2.0,F_vs_E,valid_scheduled_days,334,334,435.6,-366.04,1247.37,0.2814
+post_2025_unlock_exploratory_and_decision_deepening,ISNE,W3,Ridge_Compact,2.0,DID_median28d_x_NV [(E-D)-(B-A)],valid_scheduled_days,334,334,-2413.51,-4142.66,-928.77,0.0035
+post_2025_unlock_exploratory_and_decision_deepening,ISNE,W3,Ridge_Compact,2.0,DID_S2_x_NV [(F-D)-(C-A)],valid_scheduled_days,334,334,-2841.06,-4631.18,-1346.35,0.0005
+post_2025_unlock_exploratory_and_decision_deepening,ISNE,W3,Ridge_Compact,2.0,B_vs_A,calendar_days,334,336,2817.45,860.09,4997.12,0.008
+post_2025_unlock_exploratory_and_decision_deepening,ISNE,W3,Ridge_Compact,2.0,C_vs_A,calendar_days,334,336,3680.6,1293.97,6267.93,0.0045
+post_2025_unlock_exploratory_and_decision_deepening,ISNE,W3,Ridge_Compact,2.0,D_vs_A,calendar_days,334,336,-2302.57,-3469.01,-978.48,0.0015
+post_2025_unlock_exploratory_and_decision_deepening,ISNE,W3,Ridge_Compact,2.0,E_vs_D,calendar_days,334,336,403.94,-671.28,1367.01,0.4468
+post_2025_unlock_exploratory_and_decision_deepening,ISNE,W3,Ridge_Compact,2.0,F_vs_D,calendar_days,334,336,839.54,-617.35,2137.95,0.2359
+post_2025_unlock_exploratory_and_decision_deepening,ISNE,W3,Ridge_Compact,2.0,F_vs_E,calendar_days,334,336,435.6,-377.4,1250.66,0.2899
+post_2025_unlock_exploratory_and_decision_deepening,ISNE,W3,Ridge_Compact,2.0,DID_median28d_x_NV [(E-D)-(B-A)],calendar_days,334,336,-2413.51,-4129.82,-972.97,0.004
+post_2025_unlock_exploratory_and_decision_deepening,ISNE,W3,Ridge_Compact,2.0,DID_S2_x_NV [(F-D)-(C-A)],calendar_days,334,336,-2841.06,-4615.25,-1340.43,0.0005

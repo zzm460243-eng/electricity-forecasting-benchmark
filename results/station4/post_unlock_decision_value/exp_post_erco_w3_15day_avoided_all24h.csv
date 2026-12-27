@@ -1,0 +1,16 @@
+evidence_tier,selection_status,local_date,raw_ridge_mae_mw,med28d_mae_mw,s2_mae_mw,med28d_minus_raw_mw,s2_minus_raw_mw,s2_minus_med28d_mw,med28d_worse_hours_of_24,s2_worse_hours_of_24,s2_still_daily_worse_vs_raw
+post_2025_unlock_exploratory_and_decision_deepening,ex_post_selected_by_outcome_not_ex_ante_rule,2025-01-30,1002.38,3606.7,1841.11,2604.32,838.73,-1765.59,24,17,True
+post_2025_unlock_exploratory_and_decision_deepening,ex_post_selected_by_outcome_not_ex_ante_rule,2025-02-02,1830.57,4452.13,2427.3,2621.56,596.74,-2024.83,24,14,True
+post_2025_unlock_exploratory_and_decision_deepening,ex_post_selected_by_outcome_not_ex_ante_rule,2025-02-05,490.87,1830.07,604.28,1339.2,113.41,-1225.79,24,13,True
+post_2025_unlock_exploratory_and_decision_deepening,ex_post_selected_by_outcome_not_ex_ante_rule,2025-02-23,5482.68,7188.72,7701.77,1706.04,2219.09,513.05,24,20,True
+post_2025_unlock_exploratory_and_decision_deepening,ex_post_selected_by_outcome_not_ex_ante_rule,2025-02-25,3602.4,5211.16,4426.17,1608.77,823.78,-784.99,24,19,True
+post_2025_unlock_exploratory_and_decision_deepening,ex_post_selected_by_outcome_not_ex_ante_rule,2025-02-27,1202.2,2519.06,1683.86,1316.85,481.65,-835.2,24,18,True
+post_2025_unlock_exploratory_and_decision_deepening,ex_post_selected_by_outcome_not_ex_ante_rule,2025-03-01,1724.19,2989.3,2054.69,1265.11,330.5,-934.61,24,15,True
+post_2025_unlock_exploratory_and_decision_deepening,ex_post_selected_by_outcome_not_ex_ante_rule,2025-04-06,1679.38,3012.33,1977.46,1332.96,298.08,-1034.87,24,16,True
+post_2025_unlock_exploratory_and_decision_deepening,ex_post_selected_by_outcome_not_ex_ante_rule,2025-04-07,2556.16,4060.12,2694.64,1503.96,138.47,-1365.49,24,15,True
+post_2025_unlock_exploratory_and_decision_deepening,ex_post_selected_by_outcome_not_ex_ante_rule,2025-04-08,2158.04,3475.99,2572.99,1317.95,414.95,-903.0,24,17,True
+post_2025_unlock_exploratory_and_decision_deepening,ex_post_selected_by_outcome_not_ex_ante_rule,2025-05-09,451.32,2016.99,1943.71,1565.67,1492.39,-73.28,24,23,True
+post_2025_unlock_exploratory_and_decision_deepening,ex_post_selected_by_outcome_not_ex_ante_rule,2025-09-29,670.93,1861.09,1435.5,1190.16,764.57,-425.59,24,21,True
+post_2025_unlock_exploratory_and_decision_deepening,ex_post_selected_by_outcome_not_ex_ante_rule,2025-11-01,1097.01,3170.96,2141.67,2073.96,1044.66,-1029.3,24,22,True
+post_2025_unlock_exploratory_and_decision_deepening,ex_post_selected_by_outcome_not_ex_ante_rule,2025-11-23,507.64,2121.34,1399.25,1613.7,891.61,-722.09,24,23,True
+post_2025_unlock_exploratory_and_decision_deepening,ex_post_selected_by_outcome_not_ex_ante_rule,2025-11-28,1438.81,2595.58,1511.27,1156.77,72.46,-1084.3,24,14,True
